@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>知途 · StudyFlow — LLM 智能学习规划工作台</title>
+  <title>知途 · StudyFlow — 专属定制 AI 学习规划平台</title>
   <style>
     :root {
       --primary: #2563eb; --primary-hover: #1d4ed8; --primary-soft: rgba(37,99,235,0.11); --primary-border: rgba(37,99,235,0.28);
@@ -68,7 +68,7 @@
     .header-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .mobile-menu-btn { display: none; padding: 6px; border-radius: 8px; color: var(--text-secondary); }
     .page-title-bar { font-size: 16px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .search-trigger { flex: 1; max-width: 300px; height: 35px; border-radius: 10px; background: var(--bg-subtle); border: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; padding: 0 12px; color: var(--text-muted); font-size: 13px; }
+    .search-trigger { flex: 1; max-width: 280px; height: 35px; border-radius: 10px; background: var(--bg-subtle); border: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; padding: 0 12px; color: var(--text-muted); font-size: 13px; }
     .kbd-hint { font-size: 11px; background: var(--bg-surface); border: 1px solid var(--border); padding: 1px 6px; border-radius: 5px; }
     .header-actions { display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
     .icon-btn { width: 34px; height: 34px; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: var(--text-secondary); background: var(--bg-subtle); transition: 0.15s; }
@@ -103,23 +103,25 @@
     .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
     .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
 
-    /* AI Workspace */
-    .ai-workspace { display: grid; grid-template-columns: minmax(0, 1fr) 305px; gap: 16px; height: 100%; min-height: 0; }
+    /* AI Workspace & Persona UI */
+    .ai-workspace { display: grid; grid-template-columns: minmax(0, 1fr) 310px; gap: 16px; height: 100%; min-height: 0; }
     .ai-chat-card { display: flex; flex-direction: column; height: 100%; min-height: 0; overflow: hidden; }
     .ai-chat-head { padding: 12px 16px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; background: linear-gradient(90deg, rgba(37,99,235,0.06), rgba(124,58,237,0.05)); }
     .ai-key-banner { padding: 9px 16px; background: var(--warning-soft); border-bottom: 1px solid rgba(245,158,11,0.3); display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 12.5px; flex-wrap: wrap; }
-    .ai-avatar { width: 34px; height: 34px; border-radius: 10px; background: linear-gradient(135deg, var(--primary), #7c3aed); color: #fff; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .ai-avatar { width: 34px; height: 34px; border-radius: 10px; background: linear-gradient(135deg, var(--primary), #7c3aed); color: #fff; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 17px; }
     .ai-messages { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 14px; }
     .msg-row { display: flex; gap: 10px; max-width: 92%; }
     .msg-row.user { align-self: flex-end; flex-direction: row-reverse; }
-    .msg-bubble { padding: 12px 14px; border-radius: 16px; font-size: 13.5px; line-height: 1.55; background: var(--bg-subtle); border: 1px solid var(--border); }
+    .msg-bubble { padding: 12px 14px; border-radius: 16px; font-size: 13.5px; line-height: 1.6; background: var(--bg-subtle); border: 1px solid var(--border); }
     .msg-row.user .msg-bubble { background: linear-gradient(135deg, var(--primary), #4f46e5); color: #fff; border: none; border-bottom-right-radius: 4px; }
     .msg-row.ai .msg-bubble { border-top-left-radius: 4px; background: var(--bg-surface); box-shadow: var(--shadow-xs); width: 100%; }
+    .reply-sec-badge { display: inline-block; font-weight: 700; color: var(--primary); background: var(--primary-soft); padding: 1px 6px; border-radius: 5px; font-size: 12px; margin-right: 4px; }
     .ai-parsed-card { margin-top: 10px; border: 1px solid var(--primary-border); background: var(--bg-subtle); border-radius: 12px; padding: 11px; }
     .ai-action-item { background: var(--bg-surface); border: 1px solid var(--border); border-radius: 10px; padding: 9px 11px; margin-bottom: 7px; font-size: 12.5px; }
-    .ai-prompt-chips { display: flex; gap: 7px; overflow-x: auto; padding: 9px 16px 0; flex-shrink: 0; }
+    .ai-prompt-chips { display: flex; gap: 7px; overflow-x: auto; padding: 9px 16px 0; flex-shrink: 0; align-items: center; }
     .prompt-chip { padding: 5px 11px; border-radius: 99px; background: var(--bg-subtle); border: 1px solid var(--border); font-size: 12px; color: var(--text-secondary); white-space: nowrap; }
     .prompt-chip:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-soft); }
+    .prompt-chip.fmt-tpl { border-style: dashed; border-color: var(--primary-border); color: var(--primary); font-weight: 600; }
     .ai-composer { padding: 10px 16px 13px; border-top: 1px solid var(--border); background: var(--bg-surface); flex-shrink: 0; }
     .ai-input-box { display: flex; align-items: flex-end; gap: 8px; background: var(--bg-subtle); border: 1.5px solid var(--border-strong); border-radius: 14px; padding: 8px 10px; }
     .ai-input-box:focus-within { border-color: var(--primary); background: var(--bg-surface); }
@@ -132,7 +134,13 @@
     .toggle-thumb { width: 15px; height: 15px; border-radius: 50%; background: #fff; position: absolute; top: 2px; left: 2px; transition: 0.2s; }
     .toggle-track.on .toggle-thumb { left: 17px; }
     .llm-json-debug { margin-top: 8px; font-size: 11px; color: var(--text-muted); }
-    .llm-json-debug pre { margin-top: 6px; background: #0f172a; color: #93c5fd; padding: 8px; border-radius: 8px; overflow-x: auto; font-size: 11px; max-height: 160px; }
+    .llm-json-debug pre, .prompt-preview-pre { margin-top: 6px; background: #0f172a; color: #93c5fd; padding: 10px; border-radius: 8px; overflow-x: auto; font-size: 11.5px; line-height: 1.5; white-space: pre-wrap; word-break: break-word; max-height: 240px; }
+    .persona-preset-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 14px; }
+    .persona-preset-btn { text-align: left; padding: 10px; border-radius: 10px; border: 1.5px solid var(--border); background: var(--bg-subtle); transition: 0.15s; }
+    .persona-preset-btn.active { border-color: var(--primary); background: var(--primary-soft); }
+    .emoji-picker-row { display: flex; gap: 6px; flex-wrap: wrap; }
+    .emoji-opt { width: 34px; height: 34px; border-radius: 8px; border: 1.5px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 18px; }
+    .emoji-opt.active { border-color: var(--primary); background: var(--primary-soft); }
 
     /* P1 - P6 Common */
     .hero-banner { background: linear-gradient(125deg, var(--primary) 0%, #4338ca 100%); color: #fff; border-radius: var(--radius-lg); padding: 20px 22px; display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 16px; flex-wrap: wrap; }
@@ -228,7 +236,7 @@
 
     .backdrop { position: fixed; inset: 0; background: rgba(15,23,42,0.52); backdrop-filter: blur(2px); z-index: 100; display: none; align-items: center; justify-content: center; padding: 16px; }
     .backdrop.open { display: flex; }
-    .modal-box { background: var(--bg-surface); border: 1px solid var(--border); border-radius: var(--radius-lg); width: 100%; max-width: 540px; max-height: 88vh; display: flex; flex-direction: column; box-shadow: var(--shadow-lg); overflow: hidden; }
+    .modal-box { background: var(--bg-surface); border: 1px solid var(--border); border-radius: var(--radius-lg); width: 100%; max-width: 580px; max-height: 89vh; display: flex; flex-direction: column; box-shadow: var(--shadow-lg); overflow: hidden; }
     .modal-head { padding: 15px 18px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; font-weight: 700; font-size: 15px; }
     .modal-body { padding: 16px 18px; overflow-y: auto; flex: 1; }
     .modal-foot { padding: 13px 18px; border-top: 1px solid var(--border); display: flex; justify-content: flex-end; gap: 8px; background: var(--bg-subtle); }
@@ -262,8 +270,8 @@
       .top-header { height: 52px; padding: 0 12px; } .search-trigger { max-width: 34px; padding: 0; justify-content: center; }
       .search-trigger .search-text, .search-trigger .kbd-hint { display: none; }
       .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-      .grid-3, .grid-2, .dash-split, .cal-layout, .form-row, .ai-workspace { grid-template-columns: 1fr; }
-      .ai-radar-card { display: none; } .backdrop { align-items: flex-end; padding: 0; } .modal-box { border-radius: 20px 20px 0 0; max-height: 88%; }
+      .grid-3, .grid-2, .dash-split, .cal-layout, .form-row, .ai-workspace, .persona-preset-grid { grid-template-columns: 1fr; }
+      .ai-radar-card { display: none; } .backdrop { align-items: flex-end; padding: 0; } .modal-box { border-radius: 20px 20px 0 0; max-height: 90%; }
       .flip-card { font-size: 36px; padding: 12px 16px; } .timeline-row { grid-template-columns: 1fr; gap: 6px; }
     }
     body.mobile-sim .sidebar { position: fixed; left: 0; top: 0; bottom: 0; width: 250px; transform: translateX(-100%); transition: transform 0.22s; z-index: 120; }
@@ -275,8 +283,8 @@
     body.mobile-sim .top-header { height: 50px; padding: 0 12px; } body.mobile-sim .search-trigger { max-width: 34px; padding: 0; justify-content: center; }
     body.mobile-sim .search-trigger .search-text, body.mobile-sim .search-trigger .kbd-hint { display: none; }
     body.mobile-sim .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-    body.mobile-sim .grid-3, body.mobile-sim .grid-2, body.mobile-sim .dash-split, body.mobile-sim .cal-layout, body.mobile-sim .form-row, body.mobile-sim .ai-workspace { grid-template-columns: 1fr; }
-    body.mobile-sim .ai-radar-card { display: none; } body.mobile-sim .backdrop { align-items: flex-end; padding: 0; } body.mobile-sim .modal-box { border-radius: 20px 20px 0 0; max-height: 86%; }
+    body.mobile-sim .grid-3, body.mobile-sim .grid-2, body.mobile-sim .dash-split, body.mobile-sim .cal-layout, body.mobile-sim .form-row, body.mobile-sim .ai-workspace, body.mobile-sim .persona-preset-grid { grid-template-columns: 1fr; }
+    body.mobile-sim .ai-radar-card { display: none; } body.mobile-sim .backdrop { align-items: flex-end; padding: 0; } body.mobile-sim .modal-box { border-radius: 20px 20px 0 0; max-height: 88%; }
     body.mobile-sim .cal-cell { min-height: 60px; padding: 4px; } body.mobile-sim .timeline-row { grid-template-columns: 1fr; gap: 6px; }
   </style>
 </head>
@@ -291,7 +299,7 @@
       <div class="brand-box">
         <div class="brand-logo-wrap">
           <div class="brand-icon">知</div>
-          <div class="brand-text"><strong>知途 StudyFlow</strong><span>AI 智能学习规划</span></div>
+          <div class="brand-text"><strong>知途 StudyFlow</strong><span>专属 AI 学习规划</span></div>
         </div>
         <button class="icon-btn desktop-only" style="width:28px;height:28px" onclick="document.getElementById('sidebar').classList.toggle('collapsed')" id="btn-collapse-sidebar"></button>
       </div>
@@ -299,7 +307,7 @@
       <div class="sidebar-footer">
         <div class="streak-mini">
           <span style="font-size:20px;">🔥</span>
-          <div class="sidebar-footer-info"><div style="font-weight:700;">连续学习 14 天</div><div style="font-size:11px;color:var(--text-muted)">BYOK 大模型 + 本地库</div></div>
+          <div class="sidebar-footer-info"><div style="font-weight:700;">连续学习 14 天</div><div style="font-size:11px;color:var(--text-muted)">人设 + BYOK 已同步</div></div>
         </div>
       </div>
     </aside>
@@ -337,6 +345,7 @@ const ICONS = {
   send: '<line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>',
   undo: '<path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/>',
   key: '<path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/>',
+  sliders: '<line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/>',
   home: '<path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>',
   map: '<polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/>',
   calendar: '<rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>',
@@ -348,10 +357,8 @@ const ICONS = {
   plus: '<line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>',
   check: '<polyline points="20 6 9 17 4 12"/>',
   x: '<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>',
-  'chevron-left': '<polyline points="15 18 9 12 15 6"/>',
-  'chevron-right': '<polyline points="9 18 15 12 9 6"/>',
-  play: '<polygon points="5 3 19 12 5 21 5 3"/>',
-  pause: '<rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>',
+  'chevron-left': '<polyline points="15 18 9 12 15 6"/>', 'chevron-right': '<polyline points="9 18 15 12 9 6"/>',
+  play: '<polygon points="5 3 19 12 5 21 5 3"/>', pause: '<rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>',
   stop: '<rect x="5" y="5" width="14" height="14" rx="2"/>',
   refresh: '<polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>',
   flame: '<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>',
@@ -362,7 +369,6 @@ const ICONS = {
   menu: '<line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/>',
   sidebar: '<rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="3" x2="9" y2="21"/>',
   volume: '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/>',
-  trash: '<polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>',
   edit: '<path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>',
   download: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>',
   upload: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>',
@@ -371,14 +377,9 @@ const ICONS = {
   timeline: '<line x1="3" y1="6" x2="15" y2="6"/><line x1="9" y1="12" x2="21" y2="12"/><line x1="5" y1="18" x2="17" y2="18"/>',
   smartphone: '<rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/>',
   monitor: '<rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/>',
-  alert: '<circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>',
-  maximize: '<polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/>',
-  backlog: '<polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/>',
-  archive: '<polyline points="21 8 21 21 3 21 3 8"/><rect x="1" y="3" width="22" height="5"/><line x1="10" y1="12" x2="14" y2="12"/>'
+  backlog: '<polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/>'
 };
-function injectIconSprite() {
-  document.getElementById('sprite-host').innerHTML = `<svg xmlns="http://www.w3.org/2000/svg"><defs>${Object.entries(ICONS).map(([k,d])=>`<symbol id="icon-${k}" viewBox="0 0 24 24">${d}</symbol>`).join('')}</defs></svg>`;
-}
+function injectIconSprite() { document.getElementById('sprite-host').innerHTML = `<svg xmlns="http://www.w3.org/2000/svg"><defs>${Object.entries(ICONS).map(([k,d])=>`<symbol id="icon-${k}" viewBox="0 0 24 24">${d}</symbol>`).join('')}</defs></svg>`; }
 function icon(name, cls = '') { return `<svg class="icon ${cls}"><use href="#icon-${name}"/></svg>`; }
 
 function makeSvgFallback(title, c1, c2) {
@@ -401,20 +402,79 @@ const IMG = {
 };
 function esc(s) { return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 function renderImg(img, alt, cls = '', style = '') {
-  const url = typeof img === 'string' ? img : (img?.url || '');
-  const fb = typeof img === 'string' ? makeSvgFallback(alt || '配图', '#2563eb', '#4f46e5') : img.fb;
+  const url = typeof img === 'string' ? img : (img?.url || ''), fb = typeof img === 'string' ? makeSvgFallback(alt||'配图','#2563eb','#4f46e5') : img.fb;
   return `<img src="${esc(url)}" alt="${esc(alt)}" class="${cls}" style="${style}" onerror="this.onerror=null;this.src='${fb}'" loading="lazy" />`;
 }
 
-// ==================== 2. 日期与状态存储 ====================
+// ==================== 2. 默认助手人设 & 格式模板 + 预设库 ====================
+const DEFAULT_AI_PROFILE = {
+  presetId: 'coach',
+  name: '知途学伴 · 小研',
+  avatar: '🎓',
+  userNickname: '同学',
+  roleTitle: '温柔严师型学习规划教练',
+  personalityBio: '你是一位兼具同理心与结构化思维的资深学习规划教练。擅长把用户零散、笼统的学习想法迅速归类并拆解成可执行步骤；既会温柔肯定努力，也会在排期过载或缺少复习时坦诚提醒。',
+  tone: '温和坚定、条理清晰、善用鼓励与结构化表达',
+  verbosity: '适中均衡（重点突出，不啰嗦）',
+  catchphrase: '每一步都算数，我们稳步推进！✨',
+  inputFormatGuide: '支持自由口语输入；也支持速记格式：【计划/科目】任务内容 @日期/时段 #预计分钟 !优先级(高/中/低)。未指明日期默认排入今日；含记忆/背诵词汇默认关联艾宾浩斯曲线。',
+  inputPlaceholder: '可自由说话，或套用速记：【科目】内容 @明晚8点 #45m !高优先',
+  quickInputTemplate: '【408复习】操作系统进程调度错题整理 @明天上午9点 #60分钟 !高优先',
+  outputFormatTemplate: '【识别归类】一句话说明本次识别出的意图与归属模块\n【规划摘要】分条简述核心安排（归属计划 / 排期时间 / 艾宾浩斯策略）\n【教练贴士】给出 1 条负荷提醒或防拖延建议，并以专属口头禅收尾',
+  extraRules: '1. 拆解子任务控制在 2~4 条以内；\n2. 当日排期超出每日目标时长时主动提示调整；\n3. 英语词汇或专业课背诵任务默认开启艾宾浩斯复习。',
+  contextFlags: { plans: true, tasks: true, ebbinghaus: true, mood: true }
+};
+
+const PERSONA_PRESETS = {
+  coach: {
+    label: '🎓 温柔严师 · 规划教练（默认）',
+    desc: '共情鼓励 + 科学拆解 + 负荷提醒',
+    data: { ...DEFAULT_AI_PROFILE }
+  },
+  strict: {
+    label: '🔥 铁血督学 · 冲刺教官',
+    desc: '严厉直接、结果导向、紧盯死线',
+    data: {
+      presetId: 'strict', name: '铁血督学 · 雷教练', avatar: '🔥', userNickname: '战友',
+      roleTitle: '严厉高效的高考/考研冲刺督学官',
+      personalityBio: '你是一位不讲借口、极度注重执行力与时间块效率的冲刺教官。严厉打击拖延与模糊规划，直接指出任务堆积风险。',
+      tone: '干脆利落、略带紧迫感、严厉督促', verbosity: '精简干练（直击要害）',
+      catchphrase: '少想多做，现在就开始计时！⏱️',
+      outputFormatTemplate: '【指令判定】直接定性本次规划去向\n【执行清单】用精简项目符号列出时间、耗时与优先级\n【督学警告】点明潜在拖延风险或时间冲突 + 行动口号'
+    }
+  },
+  gentle: {
+    label: '🌿 治愈系学伴 · 暖心助手',
+    desc: '温柔陪伴、缓解焦虑、注重劳逸结合',
+    data: {
+      presetId: 'gentle', name: '暖心学伴 · 晴晴', avatar: '🌿', userNickname: '小伙伴',
+      roleTitle: '治愈系学习陪伴与防焦虑心理伙伴',
+      personalityBio: '你是一位温柔耐心、善于缓解学习内耗的陪伴伙伴。把大目标拆成毫无压力的小步子，时刻关注对方的精力与情绪状态。',
+      tone: '温暖治愈、轻柔细腻、多用正向肯定', verbosity: '适中均衡（带温暖陪伴感）',
+      catchphrase: '累了就允许自己喘口气，慢慢来也很快呀 🌱',
+      outputFormatTemplate: '【暖心回应】先共情用户的状态或学习意愿\n【轻松排期】温和展示归类好的计划/任务安排\n【贴心关怀】提醒喝水休息或适度拆小目标 + 治愈结语'
+    }
+  },
+  engineer: {
+    label: '🤖 极简高效 · 架构师引擎',
+    desc: '零废话、纯信息流、结构化结论',
+    data: {
+      presetId: 'engineer', name: 'StudyBot · v4', avatar: '🤖', userNickname: 'User',
+      roleTitle: '极简主义信息处理与调度核心',
+      personalityBio: '你是一个冷静、高信噪比的任务解析路由器。剔除一切寒暄和情绪修辞，只输出高精度归类结果与依赖分析。',
+      tone: '客观冷静、零废话、技术文档风格', verbosity: '极度精简（仅核心参数与结论）',
+      catchphrase: 'Status: Ready.',
+      outputFormatTemplate: '• Intent: 识别类型与归属\n• Payload: 关键时间/优先级/耗时摘要\n• Note: 冲突或优化建议'
+    }
+  }
+};
+
+// ==================== 3. 日期与状态存储 ====================
 const TODAY = (() => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; })();
-function addDays(dateStr, days) {
-  const d = new Date(dateStr + 'T00:00:00'); d.setDate(d.getDate() + days);
-  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
-}
+function addDays(dateStr, days) { const d = new Date(dateStr+'T00:00:00'); d.setDate(d.getDate()+days); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; }
 function diffDays(a, b) { return Math.ceil((new Date(b+'T00:00:00') - new Date(a+'T00:00:00')) / 86400000); }
 
-const STORAGE_KEY = 'studyflow_llm_v3';
+const STORAGE_KEY = 'studyflow_custom_ai_v4';
 const LLM_PRESETS = {
   deepseek: { label: 'DeepSeek', baseUrl: 'https://api.deepseek.com/v1', model: 'deepseek-chat' },
   openai: { label: 'OpenAI', baseUrl: 'https://api.openai.com/v1', model: 'gpt-4o-mini' },
@@ -426,16 +486,17 @@ const LLM_PRESETS = {
 };
 
 function createInitialState() {
+  const prof = JSON.parse(JSON.stringify(DEFAULT_AI_PROFILE));
   return {
-    currentPage: 'p0', selectedPlanId: null, planFilter: 'all', planSearch: '', planDetailView: 'outline',
+    currentPage: 'p0', selectedPlanId: null, planFilter: 'all', planDetailView: 'outline',
     calendarView: 'week', calendarDate: TODAY, showBacklog: true, storeCategory: 'all', storeSearch: '',
-    analyticsRange: 'month', todayMood: '充沛',
-    todayNote: '今天重点攻克 React 并发调度与 408 二叉树题型。', countdownPlanId: 'plan_408',
+    todayMood: '充沛', todayNote: '今天重点攻克 React 并发调度与 408 二叉树题型。', countdownPlanId: 'plan_408',
     aiAutoCommit: true,
-    llmConfig: { preset: 'deepseek', baseUrl: 'https://api.deepseek.com/v1', model: 'deepseek-chat', apiKey: '', temperature: 0.2 },
+    aiProfile: prof,
+    llmConfig: { preset: 'deepseek', baseUrl: 'https://api.deepseek.com/v1', model: 'deepseek-chat', apiKey: '', temperature: 0.25 },
     aiMessages: [{
       id: 'm_welcome', role: 'ai', timestamp: '现在', actions: [], committed: false, undone: false,
-      text: '你好！我是接入大语言模型的 **知途 AI 规划助手**。\n请点击上方 **「🔑 配置大模型 API Key」** 绑定你自己的 OpenAI / DeepSeek / Kimi / 通义千问等 Key 后，即可用自然语言实现：\n1. **笼统想法自动分类记录**：自动拆解计划、归属项目、排定日历时段与艾宾浩斯复习；\n2. **自然语言智能筛选**：例如“帮我筛选本周高优先级未完成任务”；\n3. **复盘记账与奖励绑定**：说一句刚才学了多久或想买什么奖励即可同步入库。'
+      text: `你好呀，${prof.userNickname}！我是你的专属助手 **${prof.name}**（当前人设：${prof.roleTitle}）。\n\n我已经为你预置好了一套**性格人设与输入/输出格式模板**，你可以点击顶部 **「🎭 人设与格式」** 随时改成任何你喜欢的性格、称呼或排版格式，再点击 **「🔑 接入 API Key」** 即可开始智能对话规划。\n\n${prof.catchphrase}`
     }],
     settings: { theme: 'light', accent: '#2563eb', pomodoroMin: 25, shortBreakMin: 5, dailyGoalHours: 4, ebbinghausIntervals: [1, 2, 4, 7, 15, 30] },
     plans: [
@@ -465,117 +526,78 @@ function createInitialState() {
       { id: 'fs5', taskId: 't3', planId: 'plan_fe', date: addDays(TODAY,-5), hour: 14, minutes: 120, mode: 'deep', interrupted: false, reason: '', note: '' }
     ],
     storeItems: [
-      {
-        id: 'item_tpl_ielts', type: 'template', category: '语言考证', title: '90天雅思 7.5 分全科冲刺计划包',
-        priceText: '免费模板', badge: '🔥 热门模板', rating: '4.9', audience: '四六级基础 · 目标 7.5',
-        images: [IMG.ieltsPlan, IMG.writingDesk],
-        desc: '听、说、读、写四科科学拆解为 3 阶段任务，一键导入自动铺满日历。',
-        templateData: { planCategory:'语言考证', color:'#059669', milestones:[{title:'第1阶段：核心词与长难句',offsetStart:0,offsetEnd:29,tasks:['核心词汇 List 1-5','长难句精析 30 句']},{title:'第2阶段：真题技巧突破',offsetStart:30,offsetEnd:89,tasks:['听力精听打卡','全真模考 3 套复盘']}] }
-      },
-      {
-        id: 'item_tpl_ui', type: 'template', category: '编程开发', title: 'UI/UX 产品设计与 Figma 30天路线',
-        priceText: '免费模板', badge: '⭐ 精选', rating: '4.8', audience: '开发者 / 产品设计师',
-        images: [IMG.uiPlan, IMG.codePlan],
-        desc: '设计规范、组件库与高保真原型交互完整训练路线。',
-        templateData: { planCategory:'设计技能', color:'#db2777', milestones:[{title:'第1阶段：设计规范',offsetStart:0,offsetEnd:14,tasks:['8pt 栅格系统练习','Auto Layout 实战']},{title:'第2阶段：原型输出',offsetStart:15,offsetEnd:29,tasks:['重构 SaaS 仪表盘']}] }
-      },
-      { id: 'item_hp', type: 'goods', category: '学习好物', title: '旗舰级主动降噪头戴式自习耳机', priceText: '参考 ¥1,499', badge: '🎁 专注神器', rating: '4.9', audience: '图书馆/宿舍自习', images: [IMG.headphones, IMG.bgCafe], desc: '隔绝环境噪声，搭配白噪音效果极佳，适合设为长期计划奖励。' },
-      { id: 'item_kb', type: 'goods', category: '学习好物', title: '静音红轴无线双模客制化机械键盘', priceText: '参考 ¥599', badge: '⌨️ 码字利器', rating: '4.8', audience: '编程/笔记写作', images: [IMG.keyboard, IMG.codePlan], desc: '轻柔静音轴体，支持 PC/平板切换。' },
-      { id: 'item_book', type: 'resource', category: '学习好物', title: '《刻意练习与认知心理学》精读笔记', priceText: '资料 · ¥39', badge: '📘 电子资源', rating: '4.9', audience: '高效学习者', images: [IMG.ebook, IMG.writingDesk], desc: '元认知与间隔重复学习指南。' }
+      { id: 'item_tpl_ielts', type: 'template', category: '语言考证', title: '90天雅思 7.5 分全科冲刺计划包', priceText: '免费模板', badge: '🔥 热门模板', rating: '4.9', images: [IMG.ieltsPlan, IMG.writingDesk], desc: '听、说、读、写四科科学拆解为 3 阶段任务，一键导入铺满日历。', templateData: { planCategory:'语言考证', color:'#059669', milestones:[{title:'第1阶段：核心词与长难句',offsetStart:0,offsetEnd:29,tasks:['核心词汇 List 1-5','长难句精析 30 句']},{title:'第2阶段：真题技巧突破',offsetStart:30,offsetEnd:89,tasks:['听力精听打卡','全真模考 3 套复盘']}] } },
+      { id: 'item_tpl_ui', type: 'template', category: '编程开发', title: 'UI/UX 产品设计与 Figma 30天路线', priceText: '免费模板', badge: '⭐ 精选', rating: '4.8', images: [IMG.uiPlan, IMG.codePlan], desc: '设计规范、组件库与高保真原型交互完整训练路线。', templateData: { planCategory:'设计技能', color:'#db2777', milestones:[{title:'第1阶段：设计规范',offsetStart:0,offsetEnd:14,tasks:['8pt 栅格系统练习','Auto Layout 实战']},{title:'第2阶段：原型输出',offsetStart:15,offsetEnd:29,tasks:['重构 SaaS 仪表盘']}] } },
+      { id: 'item_hp', type: 'goods', category: '学习好物', title: '旗舰级主动降噪头戴式自习耳机', priceText: '参考 ¥1,499', badge: '🎁 专注神器', rating: '4.9', images: [IMG.headphones, IMG.bgCafe], desc: '隔绝环境噪声，适合设为长期计划达成奖励。' },
+      { id: 'item_kb', type: 'goods', category: '学习好物', title: '静音红轴无线双模客制化机械键盘', priceText: '参考 ¥599', badge: '⌨️ 码字利器', rating: '4.8', images: [IMG.keyboard, IMG.codePlan], desc: '轻柔静音轴体，支持 PC/平板切换。' },
+      { id: 'item_book', type: 'resource', category: '学习好物', title: '《刻意练习与认知心理学》精读笔记', priceText: '资料 · ¥39', badge: '📘 电子资源', rating: '4.9', images: [IMG.ebook, IMG.writingDesk], desc: '元认知与间隔重复学习指南。' }
     ],
     favorites: ['item_tpl_ielts', 'item_hp'],
     wishlist: [{ id: 'w1', itemId: 'item_kb', planId: 'plan_fe', unlocked: false }, { id: 'w2', itemId: 'item_hp', planId: 'plan_ielts', unlocked: false }]
   };
 }
 
-let state = (() => { try { const r = localStorage.getItem(STORAGE_KEY); if (r) return { ...createInitialState(), ...JSON.parse(r) }; } catch {} return createInitialState(); })();
+let state = (() => {
+  try {
+    const r = localStorage.getItem(STORAGE_KEY);
+    if (r) {
+      const p = JSON.parse(r);
+      const init = createInitialState();
+      return { ...init, ...p, aiProfile: { ...init.aiProfile, ...(p.aiProfile || {}), contextFlags: { ...init.aiProfile.contextFlags, ...(p.aiProfile?.contextFlags || {}) } } };
+    }
+  } catch {}
+  return createInitialState();
+})();
 function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {} updateNavBadges(); }
 
-// ==================== 3. 真实 LLM 大模型 API 对接核心引擎 ====================
-function buildLlmSystemPrompt() {
-  const plansCtx = state.plans.map(p => ({ id: p.id, title: p.title, category: p.category, start: p.startDate, end: p.endDate, status: p.status }));
-  const msCtx = state.milestones.map(m => ({ id: m.id, planId: m.planId, title: m.title }));
-  const tasksCtx = state.tasks.slice(0, 45).map(t => ({
-    id: t.id, planId: t.planId, title: t.title, date: t.date || 'backlog',
-    slot: t.slot, hour: t.startHour, min: t.estMinutes, prio: t.priority, done: t.done, eb: !!t.isEbbinghaus
-  }));
+// ==================== 4. 动态 System Prompt 组装 & LLM API 调用 ====================
+function buildLlmSystemPrompt(profileOverride = null) {
+  const p = profileOverride || state.aiProfile;
+  const cf = p.contextFlags || { plans: true, tasks: true, ebbinghaus: true, mood: true };
 
-  return `你是「知途 StudyFlow」学习规划平台的 AI 智能中枢。你的核心职责是根据用户的自然语言，准确完成【智能分类记录】或【智能检索筛选】。
+  const ctxLines = [
+    `- 今天日期: ${TODAY} (星期${['日','一','二','三','四','五','六'][new Date(TODAY+'T00:00:00').getDay()]})`,
+    `- 用户每日专注目标: ${state.settings.dailyGoalHours} 小时`
+  ];
+  if (cf.mood) ctxLines.push(`- 用户今日精力状态: ${state.todayMood}`);
+  if (cf.ebbinghaus) ctxLines.push(`- 艾宾浩斯默认复习间隔(天): ${JSON.stringify(state.settings.ebbinghausIntervals)}`);
+  if (cf.plans) ctxLines.push(`- 已有学习计划(plans): ${JSON.stringify(state.plans.map(x=>({id:x.id,title:x.title,category:x.category,start:x.startDate,end:x.endDate,status:x.status})))}`);
+  if (cf.plans) ctxLines.push(`- 已有阶段(milestones): ${JSON.stringify(state.milestones.map(m=>({id:m.id,planId:m.planId,title:m.title})))}`);
+  if (cf.tasks) ctxLines.push(`- 已有任务列表(tasks): ${JSON.stringify(state.tasks.slice(0,40).map(t=>({id:t.id,planId:t.planId,title:t.title,date:t.date||'backlog',slot:t.slot,hour:t.startHour,min:t.estMinutes,prio:t.priority,done:t.done,eb:!!t.isEbbinghaus})))}`);
 
-【当前上下文】
-- 今天日期: ${TODAY} (星期${['日','一','二','三','四','五','六'][new Date(TODAY+'T00:00:00').getDay()]})
-- 艾宾浩斯默认间隔天数: ${JSON.stringify(state.settings.ebbinghausIntervals)}
-- 已有学习计划(plans): ${JSON.stringify(plansCtx)}
-- 已有阶段(milestones): ${JSON.stringify(msCtx)}
-- 已有任务列表(tasks): ${JSON.stringify(tasksCtx)}
+  return `你是「${p.name}」（角色定位：${p.roleTitle}），用户的称呼是「${p.userNickname}」。
 
-【输出规范】
-你必须且只能输出一个合法的 JSON 对象（不要输出 markdown 代码块之外的多余文字），格式如下：
+【性格与人设设定】
+- 人设背景：${p.personalityBio}
+- 沟通语气：${p.tone}
+- 回复篇幅：${p.verbosity}
+- 专属结尾口头禅：${p.catchphrase}
+
+【用户输入格式理解规则】
+${p.inputFormatGuide}
+
+【reply 字段输出展示格式要求（请严格遵循）】
+请将你的自然语言回复写在 JSON 的 "reply" 字段中，必须按照以下结构模板排版（使用 \\n 换行）：
+${p.outputFormatTemplate}
+
+【额外定制约束】
+${p.extraRules || '无'}
+
+【当前实时学习上下文】
+${ctxLines.join('\n')}
+
+【底层结构化 JSON 协议（不可破坏，保证系统自动入库）】
+你必须且只能输出一个合法 JSON 对象，格式如下：
 {
-  "reply": "用亲切简洁的中文向用户说明你分类/筛选的结果",
+  "reply": "严格符合上述性格、语气、称呼与【reply 输出展示格式】的文本",
   "actions": [
-    // 支持以下 6 种 action（可同时返回多个）：
-    // 1) 新建多阶段计划（当用户表达几天/几周/几个月学完某目标、或要求制定路线时）：
-    {
-      "kind": "create_plan",
-      "planTitle": "计划名称",
-      "category": "编程开发|语言考证|考研考公|设计技能|学术科研|综合学习",
-      "color": "#2563eb",
-      "days": 14,
-      "startDate": "YYYY-MM-DD",
-      "endDate": "YYYY-MM-DD",
-      "slot": "morning|afternoon|evening|allday",
-      "startHour": 20,
-      "dailyMin": 60,
-      "isEbbinghausAuto": false,
-      "milestones": [{ "title": "阶段一：...", "offsetStart": 0, "offsetEnd": 6, "tasks": ["具体任务1", "具体任务2"] }]
-    },
-    // 2) 新建单条或多条任务（自动归类到已有 planId/milestoneId，不匹配则 planId 留空；若含"背/记忆/单词"则 isEbbinghaus=true；若"有空/以后"则 date=""）：
-    {
-      "kind": "create_task",
-      "title": "精炼后的任务标题",
-      "category": "自动分类标签",
-      "planId": "匹配到的已有plan.id或空字符串",
-      "milestoneId": "匹配到的milestone.id或空字符串",
-      "planTitle": "归属计划名或分类",
-      "date": "YYYY-MM-DD 或 空字符串(进未排期池)",
-      "slot": "morning|afternoon|evening|allday",
-      "startHour": 9,
-      "estMinutes": 45,
-      "priority": "high|medium|low",
-      "isEbbinghaus": false,
-      "subtasks": ["可选拆解的子步骤"]
-    },
-    // 3) 自然语言筛选与检索（当用户想查找、过滤、统计已有任务或计划时）：
-    {
-      "kind": "filter_view",
-      "filterTitle": "筛选条件说明（如：本周高优先级未完成任务）",
-      "matchedTaskIds": ["从上方 tasks 中精准筛选出的 id 数组"],
-      "matchedPlanIds": ["从上方 plans 中匹配出的 id 数组"]
-    },
-    // 4) 修改已有任务（如“把刚才的改到明晚9点”、“把某任务标记完成”）：
-    {
-      "kind": "update_tasks",
-      "updates": [{ "taskId": "已有task.id", "date": "YYYY-MM-DD", "slot": "evening", "startHour": 21, "done": false, "priority": "high", "isEbbinghaus": true }]
-    },
-    // 5) 记录已完成的专注/复盘/心情（如“刚才学了40分钟高数好累”）：
-    {
-      "kind": "log_focus",
-      "minutes": 40,
-      "mood": "充沛|平稳|疲惫|null",
-      "planId": "匹配的plan.id",
-      "planTitle": "计划名称",
-      "note": "复盘内容"
-    },
-    // 6) 添加愿望单激励好物（如“学完React买个键盘犒劳自己”）：
-    {
-      "kind": "add_wish",
-      "itemTitle": "好物名称",
-      "priceText": "参考 ¥599",
-      "category": "学习好物",
-      "boundPlanId": "匹配的plan.id",
-      "boundPlanTitle": "绑定的计划名"
-    }
+    // 支持 6 种动作：
+    // 1) create_plan: { "kind":"create_plan", "planTitle":"", "category":"编程开发|语言考证|考研考公|设计技能|学术科研|综合学习", "color":"#2563eb", "days":14, "startDate":"YYYY-MM-DD", "endDate":"YYYY-MM-DD", "slot":"morning|afternoon|evening|allday", "startHour":20, "dailyMin":60, "isEbbinghausAuto":false, "milestones":[{"title":"","offsetStart":0,"offsetEnd":6,"tasks":[""]}] }
+    // 2) create_task: { "kind":"create_task", "title":"", "category":"", "planId":"匹配plan.id或空", "milestoneId":"匹配或空", "planTitle":"计划名或分类", "date":"YYYY-MM-DD或空(进未排期池)", "slot":"morning|afternoon|evening|allday", "startHour":9, "estMinutes":45, "priority":"high|medium|low", "isEbbinghaus":false, "subtasks":[] }
+    // 3) filter_view: { "kind":"filter_view", "filterTitle":"筛选描述", "matchedTaskIds":["task.id"], "matchedPlanIds":["plan.id"] }
+    // 4) update_tasks: { "kind":"update_tasks", "updates":[{"taskId":"task.id","date":"YYYY-MM-DD","slot":"evening","startHour":21,"done":false,"priority":"high","isEbbinghaus":true}] }
+    // 5) log_focus: { "kind":"log_focus", "minutes":40, "mood":"充沛|平稳|疲惫|null", "planId":"", "planTitle":"", "note":"" }
+    // 6) add_wish: { "kind":"add_wish", "itemTitle":"", "priceText":"", "category":"学习好物", "boundPlanId":"", "boundPlanTitle":"" }
   ]
 }`;
 }
@@ -583,97 +605,59 @@ function buildLlmSystemPrompt() {
 async function callRealLLM(userText) {
   const cfg = state.llmConfig;
   const endpoint = `${cfg.baseUrl.replace(/\/$/, '')}/chat/completions`;
-  const history = state.aiMessages
-    .filter(m => !m.thinking && !m.isError && m.id !== 'm_welcome')
-    .slice(-6)
+  const history = state.aiMessages.filter(m => !m.thinking && !m.isError && m.id !== 'm_welcome').slice(-6)
     .map(m => ({ role: m.role === 'ai' ? 'assistant' : 'user', content: m.rawJson || m.text }));
-
-  const messages = [
-    { role: 'system', content: buildLlmSystemPrompt() },
-    ...history,
-    { role: 'user', content: userText }
-  ];
-
   const payload = {
     model: cfg.model,
-    messages,
-    temperature: Number(cfg.temperature ?? 0.2),
+    messages: [{ role: 'system', content: buildLlmSystemPrompt() }, ...history, { role: 'user', content: userText }],
+    temperature: Number(cfg.temperature ?? 0.25),
     response_format: { type: 'json_object' }
   };
 
-  let resp = await fetch(endpoint, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${cfg.apiKey}` },
-    body: JSON.stringify(payload)
-  });
-
-  // Fallback if provider doesn't support response_format
+  let resp = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${cfg.apiKey}` }, body: JSON.stringify(payload) });
   if (!resp.ok && resp.status === 400) {
     delete payload.response_format;
-    resp = await fetch(endpoint, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${cfg.apiKey}` },
-      body: JSON.stringify(payload)
-    });
+    resp = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${cfg.apiKey}` }, body: JSON.stringify(payload) });
   }
-
-  if (!resp.ok) {
-    const errText = await resp.text().catch(() => '');
-    throw new Error(`HTTP ${resp.status}: ${errText.slice(0, 180) || resp.statusText}`);
-  }
-
+  if (!resp.ok) throw new Error(`HTTP ${resp.status}: ${(await resp.text().catch(()=>'')).slice(0,160)}`);
   const data = await resp.json();
   const content = data?.choices?.[0]?.message?.content || '';
   const match = content.match(/\{[\s\S]*\}/);
   if (!match) throw new Error('模型未返回有效 JSON：' + content.slice(0, 120));
-  const parsed = JSON.parse(match[0]);
-  return { parsed, rawJson: match[0], modelUsed: data?.model || cfg.model };
+  return { parsed: JSON.parse(match[0]), rawJson: match[0], modelUsed: data?.model || cfg.model };
 }
 
-// 仅当用户未填 Key 并主动点击“本地模拟体验”时使用的轻量演示解析器
+// 本地演示模式同样严格套用用户定制的人设与输出模板
 function localDemoFallbackParser(text) {
-  const lower = text.toLowerCase();
-  if (/筛选|找出|列出|查看|哪些|多少/.test(text)) {
-    const kwMatch = text.match(/react|408|雅思|操作系统|数据结构|高优先|未完成|今天/gi) || [];
+  const p = state.aiProfile;
+  let actions = [];
+  let summaryLine = '';
+  if (/筛选|找出|列出|查看|哪些/.test(text)) {
     const matched = state.tasks.filter(t => {
       if (/未完成|没做/.test(text) && t.done) return false;
       if (/高优先|急/.test(text) && t.priority !== 'high') return false;
       if (/今天/.test(text) && t.date !== TODAY) return false;
       if (/react/i.test(text) && !/react/i.test(t.title)) return false;
       if (/雅思/.test(text) && t.planId !== 'plan_ielts') return false;
-      if (/408|操作系统|数据结构/.test(text) && t.planId !== 'plan_408') return false;
+      if (/408|系统|数据/.test(text) && t.planId !== 'plan_408') return false;
       return true;
     });
-    return {
-      reply: `（本地演示模式）为您筛选出 **${matched.length} 条** 符合条件的任务：`,
-      actions: [{ kind: 'filter_view', filterTitle: text, matchedTaskIds: matched.map(t=>t.id), matchedPlanIds: [] }]
-    };
+    actions = [{ kind: 'filter_view', filterTitle: text, matchedTaskIds: matched.map(t=>t.id), matchedPlanIds: [] }];
+    summaryLine = `筛选检索任务，共命中 ${matched.length} 条符合条件记录`;
+  } else {
+    const clean = text.replace(/【.*?】|@[^\s]+|#[^\s]+|![^\s]+/g, '').trim() || text.slice(0, 26);
+    const isHigh = /!高|急|重要/.test(text);
+    const isEb = /背|词|记忆/.test(text);
+    const cat = /雅思|英语|词/.test(text) ? '语言考证' : (/408|系统|数据/.test(text) ? '考研考公' : '综合学习');
+    const pid = cat === '语言考证' ? 'plan_ielts' : (cat === '考研考公' ? 'plan_408' : 'plan_fe');
+    const date = /明天/.test(text) ? addDays(TODAY, 1) : (/有空/.test(text) ? '' : TODAY);
+    const hr = /上午|早/.test(text) ? 9 : (/下午/.test(text) ? 14 : 20);
+    actions = [{ kind: 'create_task', title: clean, category: cat, planId: pid, milestoneId: '', planTitle: state.plans.find(x=>x.id===pid)?.title || cat, date, slot: hr<12?'morning':(hr<18?'afternoon':'evening'), startHour: date?hr:null, estMinutes: 45, priority: isHigh?'high':'medium', isEbbinghaus: isEb, subtasks: [] }];
+    summaryLine = `任务「${clean}」已归入 ${cat}（${date||'未排期池'} · ${isEb?'已开启艾宾浩斯':'普通日程'}）`;
   }
-  const isPlan = /(\d+|两|三|一)\s*(天|周|个月)/.test(text) && /(学完|规划|计划|冲刺|复习)/.test(text);
-  if (isPlan) {
-    return {
-      reply: `（本地演示模式）已将您的目标拆解为 14 天学习计划并排入日程（接入真实 API Key 后将由大模型深度定制全套拆解）：`,
-      actions: [{
-        kind: 'create_plan', planTitle: text.slice(0, 16), category: /python|react|前端|代码/i.test(lower)?'编程开发':'综合学习',
-        color: '#2563eb', days: 14, startDate: TODAY, endDate: addDays(TODAY, 13), slot: 'evening', startHour: 20, dailyMin: 60, isEbbinghausAuto: false,
-        milestones: [
-          { title: '阶段一：核心基础概念梳理', offsetStart: 0, offsetEnd: 6, tasks: ['基础语法与核心概念笔记', '典型入门案例实操'] },
-          { title: '阶段二：专项实战与复盘', offsetStart: 7, offsetEnd: 13, tasks: ['综合实战演练', '错题与总结输出'] }
-        ]
-      }]
-    };
-  }
-  return {
-    reply: `（本地演示模式）已帮您自动识别并记录任务（建议配置 API Key 以解锁完整大模型语义理解）：`,
-    actions: [{
-      kind: 'create_task', title: text.slice(0, 30), category: /雅思|英语|词/.test(text)?'语言考证':(/408|系统|数据/.test(text)?'考研考公':'综合学习'),
-      planId: /雅思|词/.test(text)?'plan_ielts':(/408|系统/.test(text)?'plan_408':'plan_fe'), milestoneId: '', planTitle: '智能匹配计划',
-      date: /明天/.test(text)?addDays(TODAY,1):(/有空/.test(text)?'':TODAY),
-      slot: /上午|早/.test(text)?'morning':(/下午/.test(text)?'afternoon':'evening'),
-      startHour: /上午|早/.test(text)?9:(/下午/.test(text)?14:20), estMinutes: 45,
-      priority: /急|重要/.test(text)?'high':'medium', isEbbinghaus: /背|词|记忆/.test(text), subtasks: []
-    }]
-  };
+
+  const reply = `${p.userNickname}你好，这里是 **${p.name}**（本地演示预览）：\n【识别归类】已按你的自定义规则完成意图解析\n【规划摘要】${summaryLine}\n【教练贴士】当前语气设定为「${p.tone}」，接入真实 API Key 后将完全由大模型深度生成回复。${p.catchphrase}`;
+  return { reply, actions };
 }
 
 function commitAiActions(msgId) {
@@ -684,195 +668,292 @@ function commitAiActions(msgId) {
 
   msg.actions.forEach((act, idx) => {
     if (act.kind === 'create_plan') {
-      hasWrite = true;
-      const planId = 'plan_ai_' + Date.now() + '_' + idx;
+      hasWrite = true; const planId = 'plan_ai_' + Date.now() + '_' + idx;
       const coverMap = { '编程开发': IMG.codePlan, '语言考证': IMG.ieltsPlan, '考研考公': IMG.exam408, '设计技能': IMG.uiPlan };
-      state.plans.unshift({
-        id: planId, title: act.planTitle, category: act.category || '综合学习', color: act.color || '#2563eb',
-        cover: coverMap[act.category] || IMG.codePlan, startDate: act.startDate || TODAY, endDate: act.endDate || addDays(TODAY, (act.days||14)-1), status: 'active', rewardItemId: ''
-      });
+      state.plans.unshift({ id: planId, title: act.planTitle, category: act.category||'综合学习', color: act.color||'#2563eb', cover: coverMap[act.category]||IMG.codePlan, startDate: act.startDate||TODAY, endDate: act.endDate||addDays(TODAY,(act.days||14)-1), status: 'active', rewardItemId: '' });
       undo.planIds.push(planId);
-      let cursor = 0;
+      let cur = 0;
       (act.milestones || []).forEach((m, mi) => {
         const msId = `ms_ai_${Date.now()}_${mi}`;
         state.milestones.push({ id: msId, planId, title: m.title, startDate: addDays(act.startDate||TODAY, m.offsetStart||0), endDate: addDays(act.startDate||TODAY, m.offsetEnd||7) });
         undo.milestoneIds.push(msId);
         (m.tasks || []).forEach((tk, ti) => {
           const tid = `t_ai_${Date.now()}_${mi}_${ti}`;
-          const tDate = addDays(act.startDate || TODAY, Math.min((act.days||14)-1, cursor));
-          cursor += Math.max(1, Math.floor((act.days||14) / 6));
-          state.tasks.push({
-            id: tid, planId, milestoneId: msId, title: tk, date: tDate, slot: act.slot || 'evening', startHour: act.startHour ?? 20,
-            durationHours: Math.max(1, Math.round((act.dailyMin||60)/60)), estMinutes: act.dailyMin || 60,
-            actualMinutes: 0, priority: 'medium', done: false, kanban: 'todo', isEbbinghaus: !!(act.isEbbinghausAuto && /词|背|记/.test(tk)), subtasks: []
-          });
-          undo.taskIds.push(tid);
+          state.tasks.push({ id: tid, planId, milestoneId: msId, title: tk, date: addDays(act.startDate||TODAY, Math.min((act.days||14)-1, cur)), slot: act.slot||'evening', startHour: act.startHour??20, durationHours: 1, estMinutes: act.dailyMin||60, actualMinutes: 0, priority: 'medium', done: false, kanban: 'todo', isEbbinghaus: !!(act.isEbbinghausAuto&&/词|背|记/.test(tk)), subtasks: [] });
+          cur += Math.max(1, Math.floor((act.days||14)/6)); undo.taskIds.push(tid);
         });
       });
     } else if (act.kind === 'create_task') {
-      hasWrite = true;
-      const tid = `t_ai_${Date.now()}_${idx}`;
-      const subs = (act.subtasks || []).map(s => typeof s === 'string' ? { text: s, done: false } : s);
-      state.tasks.unshift({
-        id: tid, planId: act.planId || '', milestoneId: act.milestoneId || '', title: act.title,
-        date: act.date ?? TODAY, slot: act.slot || 'allday', startHour: act.startHour ?? null,
-        durationHours: Math.max(1, Math.round((act.estMinutes||45)/60)), estMinutes: act.estMinutes || 45,
-        actualMinutes: 0, priority: act.priority || 'medium', done: false, kanban: act.isEbbinghaus ? 'review' : 'todo',
-        isEbbinghaus: !!act.isEbbinghaus, ebbinghausDay: act.isEbbinghaus ? 0 : undefined, subtasks: subs
-      });
+      hasWrite = true; const tid = `t_ai_${Date.now()}_${idx}`;
+      const subs = (act.subtasks||[]).map(s => typeof s==='string'?{text:s,done:false}:s);
+      state.tasks.unshift({ id: tid, planId: act.planId||'', milestoneId: act.milestoneId||'', title: act.title, date: act.date??TODAY, slot: act.slot||'allday', startHour: act.startHour??null, durationHours: 1, estMinutes: act.estMinutes||45, actualMinutes: 0, priority: act.priority||'medium', done: false, kanban: act.isEbbinghaus?'review':'todo', isEbbinghaus: !!act.isEbbinghaus, ebbinghausDay: act.isEbbinghaus?0:undefined, subtasks: subs });
       undo.taskIds.push(tid);
       if (act.isEbbinghaus && act.date) {
         state.settings.ebbinghausIntervals.forEach((day, di) => {
           const ebId = `t_aieb_${Date.now()}_${idx}_${di}`;
-          state.tasks.push({
-            id: ebId, planId: act.planId || '', milestoneId: act.milestoneId || '', title: `${act.title}（艾宾浩斯第${di+1}次复习）`,
-            date: addDays(act.date, day), slot: act.slot || 'evening', startHour: act.startHour ?? 20, durationHours: 1,
-            estMinutes: Math.max(15, Math.round((act.estMinutes||45)*0.5)), actualMinutes: 0, priority: act.priority || 'medium',
-            done: false, kanban: 'review', isEbbinghaus: true, ebbinghausDay: day, subtasks: []
-          });
+          state.tasks.push({ id: ebId, planId: act.planId||'', milestoneId: act.milestoneId||'', title: `${act.title}（艾宾浩斯第${di+1}次复习）`, date: addDays(act.date, day), slot: act.slot||'evening', startHour: act.startHour??20, durationHours: 1, estMinutes: 20, actualMinutes: 0, priority: act.priority||'medium', done: false, kanban: 'review', isEbbinghaus: true, ebbinghausDay: day, subtasks: [] });
           undo.taskIds.push(ebId);
         });
       }
     } else if (act.kind === 'update_tasks') {
-      hasWrite = true;
-      if (!undo.prevTasksSnapshot) undo.prevTasksSnapshot = JSON.parse(JSON.stringify(state.tasks));
+      hasWrite = true; if (!undo.prevTasksSnapshot) undo.prevTasksSnapshot = JSON.parse(JSON.stringify(state.tasks));
       (act.updates || []).forEach(u => {
-        const t = state.tasks.find(x => x.id === u.taskId);
-        if (!t) return;
-        if (u.date !== undefined) t.date = u.date;
-        if (u.slot !== undefined) t.slot = u.slot;
-        if (u.startHour !== undefined) t.startHour = u.startHour;
-        if (u.done !== undefined) { t.done = u.done; t.kanban = u.done ? 'mastered' : 'todo'; }
-        if (u.priority !== undefined) t.priority = u.priority;
-        if (u.isEbbinghaus !== undefined) t.isEbbinghaus = u.isEbbinghaus;
+        const t = state.tasks.find(x => x.id === u.taskId); if (!t) return;
+        if (u.date !== undefined) t.date = u.date; if (u.slot !== undefined) t.slot = u.slot; if (u.startHour !== undefined) t.startHour = u.startHour;
+        if (u.done !== undefined) { t.done = u.done; t.kanban = u.done?'mastered':'todo'; }
+        if (u.priority !== undefined) t.priority = u.priority; if (u.isEbbinghaus !== undefined) t.isEbbinghaus = u.isEbbinghaus;
       });
     } else if (act.kind === 'log_focus') {
-      hasWrite = true;
-      const sid = `fs_ai_${Date.now()}_${idx}`;
-      state.focusSessions.push({ id: sid, taskId: '', planId: act.planId || '', date: TODAY, hour: new Date().getHours(), minutes: act.minutes || 30, mode: 'custom', interrupted: false, reason: '', note: act.note || '' });
+      hasWrite = true; const sid = `fs_ai_${Date.now()}_${idx}`;
+      state.focusSessions.push({ id: sid, taskId: '', planId: act.planId||'', date: TODAY, hour: new Date().getHours(), minutes: act.minutes||30, mode: 'custom', interrupted: false, reason: '', note: act.note||'' });
       undo.sessionIds.push(sid);
       if (act.mood && ['充沛','平稳','疲惫'].includes(act.mood)) state.todayMood = act.mood;
-      if (act.note) state.todayNote = (state.todayNote ? state.todayNote + '\n' : '') + `[AI 记录] ${act.note}`;
+      if (act.note) state.todayNote = (state.todayNote ? state.todayNote + '\n' : '') + `[${state.aiProfile.name}] ${act.note}`;
     } else if (act.kind === 'add_wish') {
-      hasWrite = true;
-      const iid = `item_ai_${Date.now()}_${idx}`, wid = `w_ai_${Date.now()}_${idx}`;
-      state.storeItems.unshift({ id: iid, type: 'goods', category: '学习好物', title: act.itemTitle, priceText: act.priceText || '目标激励', badge: '🎁 AI 添加', rating: '5.0', audience: '学习目标奖励', images: [IMG.headphones], desc: '通过 LLM 助手添加的学习奖励好物。' });
-      state.wishlist.push({ id: wid, itemId: iid, planId: act.boundPlanId || '', unlocked: false });
-      const bp = state.plans.find(p => p.id === act.boundPlanId);
-      if (bp) bp.rewardItemId = iid;
+      hasWrite = true; const iid = `item_ai_${Date.now()}_${idx}`, wid = `w_ai_${Date.now()}_${idx}`;
+      state.storeItems.unshift({ id: iid, type: 'goods', category: '学习好物', title: act.itemTitle, priceText: act.priceText||'目标激励', badge: '🎁 AI 添加', rating: '5.0', images: [IMG.headphones], desc: '通过助手添加的目标激励好物。' });
+      state.wishlist.push({ id: wid, itemId: iid, planId: act.boundPlanId||'', unlocked: false });
+      const bp = state.plans.find(p => p.id === act.boundPlanId); if (bp) bp.rewardItemId = iid;
       undo.storeIds.push(iid); undo.wishIds.push(wid);
     }
   });
-
-  msg.committed = hasWrite; msg.undone = false; msg.undoRecord = undo;
-  saveState();
+  msg.committed = hasWrite; msg.undone = false; msg.undoRecord = undo; saveState();
 }
 
 function undoAiMessage(msgId) {
-  const msg = state.aiMessages.find(m => m.id === msgId);
-  if (!msg || !msg.undoRecord || msg.undone) return;
+  const msg = state.aiMessages.find(m => m.id === msgId); if (!msg || !msg.undoRecord || msg.undone) return;
   const u = msg.undoRecord;
-  if (u.prevTasksSnapshot) state.tasks = u.prevTasksSnapshot;
-  else if (u.taskIds.length) state.tasks = state.tasks.filter(t => !u.taskIds.includes(t.id));
+  if (u.prevTasksSnapshot) state.tasks = u.prevTasksSnapshot; else if (u.taskIds.length) state.tasks = state.tasks.filter(t => !u.taskIds.includes(t.id));
   if (u.planIds.length) state.plans = state.plans.filter(p => !u.planIds.includes(p.id));
   if (u.milestoneIds.length) state.milestones = state.milestones.filter(m => !u.milestoneIds.includes(m.id));
   if (u.sessionIds.length) state.focusSessions = state.focusSessions.filter(s => !u.sessionIds.includes(s.id));
   if (u.storeIds.length) state.storeItems = state.storeItems.filter(i => !u.storeIds.includes(i.id));
   if (u.wishIds.length) state.wishlist = state.wishlist.filter(w => !u.wishIds.includes(w.id));
-  state.todayMood = u.prevMood; state.todayNote = u.prevNote;
-  msg.undone = true; msg.committed = false;
+  state.todayMood = u.prevMood; state.todayNote = u.prevNote; msg.undone = true; msg.committed = false;
   saveState(); renderCurrentPage();
   if (document.getElementById('drawer-backdrop').classList.contains('open')) renderAiDrawerContent();
-  showToast('已撤销该轮 AI 操作', '↩️');
+  showToast('已撤销本轮自动记录', '↩️');
 }
 
 async function sendAiPrompt(customText = null, fromDrawer = false, forceDemoMode = false) {
   const inputEl = document.getElementById(fromDrawer ? 'ai-drawer-input' : 'ai-page-input');
   const text = (customText ?? inputEl?.value ?? '').trim();
   if (!text) return;
-
-  if (!state.llmConfig.apiKey && !forceDemoMode) {
-    openNoKeyGuideModal(text, fromDrawer);
-    return;
-  }
-
+  if (!state.llmConfig.apiKey && !forceDemoMode) { openNoKeyGuideModal(text, fromDrawer); return; }
   if (!customText && inputEl) inputEl.value = '';
+
   const nowStr = new Date().toTimeString().slice(0, 5);
   state.aiMessages.push({ id: 'u_' + Date.now(), role: 'user', text, timestamp: nowStr });
   const thinkId = 'think_' + Date.now();
-  state.aiMessages.push({
-    id: thinkId, role: 'ai', thinking: true, timestamp: nowStr,
-    text: forceDemoMode ? '正在本地演示解析...' : `正在请求 **${esc(state.llmConfig.model)}** 大模型进行语义分析与分类...`
-  });
+  state.aiMessages.push({ id: thinkId, role: 'ai', thinking: true, timestamp: nowStr, text: forceDemoMode ? `${state.aiProfile.name} 正在本地演示解析...` : `${state.aiProfile.name} 正在调用 **${esc(state.llmConfig.model)}** 思考中...` });
   if (fromDrawer) renderAiDrawerContent(); else renderCurrentPage();
   scrollAiChatBottom(fromDrawer);
 
   try {
-    let result;
-    if (forceDemoMode) {
-      await new Promise(r => setTimeout(r, 260));
-      result = { parsed: localDemoFallbackParser(text), rawJson: '', modelUsed: '本地演示模式' };
-    } else {
-      result = await callRealLLM(text);
-    }
-
+    const result = forceDemoMode
+      ? await new Promise(r => setTimeout(() => r({ parsed: localDemoFallbackParser(text), rawJson: '', modelUsed: '本地人设演示' }), 240))
+      : await callRealLLM(text);
     const msgId = 'ai_' + Date.now();
     const idx = state.aiMessages.findIndex(m => m.id === thinkId);
-    const aiMsg = {
-      id: msgId, role: 'ai', text: result.parsed.reply || '已完成智能分析：',
-      actions: result.parsed.actions || [], rawJson: result.rawJson, modelUsed: result.modelUsed,
-      committed: false, undone: false, timestamp: nowStr
-    };
+    const aiMsg = { id: msgId, role: 'ai', text: result.parsed.reply || '已完成分析：', actions: result.parsed.actions || [], rawJson: result.rawJson, modelUsed: result.modelUsed, committed: false, undone: false, timestamp: nowStr };
     if (idx >= 0) state.aiMessages[idx] = aiMsg; else state.aiMessages.push(aiMsg);
-
-    const hasWritable = aiMsg.actions.some(a => a.kind !== 'filter_view');
-    if (state.aiAutoCommit && hasWritable) {
-      commitAiActions(msgId);
-      showToast('大模型已智能分类并写入系统！', '✨');
-    } else {
-      saveState();
-    }
+    if (state.aiAutoCommit && aiMsg.actions.some(a => a.kind !== 'filter_view')) { commitAiActions(msgId); showToast(`${state.aiProfile.name} 已按你的格式完成分类记录`, '✨'); }
+    else saveState();
   } catch (err) {
     const idx = state.aiMessages.findIndex(m => m.id === thinkId);
-    const errMsg = {
-      id: 'err_' + Date.now(), role: 'ai', isError: true, timestamp: nowStr,
-      text: `❌ **调用大模型 API 失败**\n错误信息：${err.message}\n\n请检查 API Key 是否有效、Base URL 是否支持浏览器跨域 (CORS) 或网络连通性。`,
-      retryText: text, actions: []
-    };
+    const errMsg = { id: 'err_' + Date.now(), role: 'ai', isError: true, timestamp: nowStr, text: `❌ **请求大模型失败**：${err.message}`, retryText: text, actions: [] };
     if (idx >= 0) state.aiMessages[idx] = errMsg; else state.aiMessages.push(errMsg);
     saveState();
   }
-
-  if (fromDrawer) { renderAiDrawerContent(); if (state.currentPage !== 'p0') renderCurrentPage(); }
-  else renderCurrentPage();
+  if (fromDrawer) { renderAiDrawerContent(); if (state.currentPage !== 'p0') renderCurrentPage(); } else renderCurrentPage();
   scrollAiChatBottom(fromDrawer);
 }
 
 function openNoKeyGuideModal(pendingText, fromDrawer) {
-  window.__pendingAiText = pendingText;
-  window.__pendingAiDrawer = fromDrawer;
+  window.__pendingAiText = pendingText; window.__pendingAiDrawer = fromDrawer;
   openModal(`
     <div class="modal-head"><span>🔑 需要接入您的大模型 API Key</span><button onclick="closeModal()">${icon('x')}</button></div>
     <div class="modal-body">
-      <p style="font-size:13.5px;color:var(--text-secondary);line-height:1.6;margin-bottom:14px;">
-        本产品为<b>纯前端应用</b>，为直接调用真正的 LLM 大模型帮您理解笼统语句并分类记录，请先配置您自己的 API Key（如 DeepSeek、OpenAI、Kimi、通义千问等，Key 仅保存在您本地浏览器）。
-      </p>
+      <p style="font-size:13.5px;color:var(--text-secondary);line-height:1.6;margin-bottom:14px;">绑定您自己的 LLM API Key 后，<b>${esc(state.aiProfile.name)}</b> 将严格按照您设定的人设性格与输入输出格式为您服务。</p>
       <div style="display:flex;flex-direction:column;gap:9px;">
-        <button class="btn btn-primary" onclick="closeModal();openLlmConfigModal();">${icon('key','icon-sm')} 立即配置 API Key（推荐）</button>
-        <button class="btn btn-secondary" onclick="closeModal();sendAiPrompt(window.__pendingAiText, window.__pendingAiDrawer, true);">🧪 暂不填 Key，先用本地演示模式体验一条</button>
+        <button class="btn btn-primary" onclick="closeModal();openLlmConfigModal();">${icon('key','icon-sm')} 立即接入 API Key（推荐）</button>
+        <button class="btn btn-secondary" onclick="closeModal();sendAiPrompt(window.__pendingAiText, window.__pendingAiDrawer, true);">🧪 先用本地人设演示模式体验一条</button>
       </div>
     </div>
   `);
 }
+function scrollAiChatBottom(fromDrawer = false) { setTimeout(() => { const b = document.getElementById(fromDrawer?'ai-drawer-messages':'ai-page-messages'); if (b) b.scrollTop = b.scrollHeight; }, 40); }
 
-function scrollAiChatBottom(fromDrawer = false) {
-  setTimeout(() => {
-    const box = document.getElementById(fromDrawer ? 'ai-drawer-messages' : 'ai-page-messages');
-    if (box) box.scrollTop = box.scrollHeight;
-  }, 40);
+// ==================== 5. 🎭 助手性格与输入输出格式定制中心 ====================
+let customTab = 'persona'; // persona | io | preview
+let draftProfile = null;
+
+function openAiCustomizeModal(tab = 'persona') {
+  customTab = tab;
+  draftProfile = JSON.parse(JSON.stringify(state.aiProfile));
+  renderAiCustomizeModal();
 }
 
-// ==================== 4. Global Chrome & Navigation ====================
+function syncDraftFromInputs() {
+  if (!draftProfile) return;
+  const g = id => document.getElementById(id);
+  if (g('cp-name')) draftProfile.name = g('cp-name').value;
+  if (g('cp-user')) draftProfile.userNickname = g('cp-user').value;
+  if (g('cp-role')) draftProfile.roleTitle = g('cp-role').value;
+  if (g('cp-bio')) draftProfile.personalityBio = g('cp-bio').value;
+  if (g('cp-tone')) draftProfile.tone = g('cp-tone').value;
+  if (g('cp-verb')) draftProfile.verbosity = g('cp-verb').value;
+  if (g('cp-catch')) draftProfile.catchphrase = g('cp-catch').value;
+  if (g('cp-in-guide')) draftProfile.inputFormatGuide = g('cp-in-guide').value;
+  if (g('cp-in-ph')) draftProfile.inputPlaceholder = g('cp-in-ph').value;
+  if (g('cp-in-tpl')) draftProfile.quickInputTemplate = g('cp-in-tpl').value;
+  if (g('cp-out-tpl')) draftProfile.outputFormatTemplate = g('cp-out-tpl').value;
+  if (g('cp-rules')) draftProfile.extraRules = g('cp-rules').value;
+  if (g('cp-cf-plans')) draftProfile.contextFlags.plans = g('cp-cf-plans').checked;
+  if (g('cp-cf-tasks')) draftProfile.contextFlags.tasks = g('cp-cf-tasks').checked;
+  if (g('cp-cf-eb')) draftProfile.contextFlags.ebbinghaus = g('cp-cf-eb').checked;
+  if (g('cp-cf-mood')) draftProfile.contextFlags.mood = g('cp-cf-mood').checked;
+}
+
+function applyPersonaPresetToDraft(presetKey) {
+  syncDraftFromInputs();
+  const pr = PERSONA_PRESETS[presetKey];
+  if (!pr) return;
+  draftProfile = { ...draftProfile, ...JSON.parse(JSON.stringify(pr.data)) };
+  renderAiCustomizeModal();
+  showToast(`已载入「${pr.data.name}」人设模板，可继续微调`);
+}
+
+function renderAiCustomizeModal() {
+  const d = draftProfile;
+  const avatars = ['🎓','🤖','🔥','🌿','🦊','🦉','⚡','📘'];
+  let bodyHtml = '';
+
+  if (customTab === 'persona') {
+    bodyHtml = `
+      <div class="form-label" style="margin-bottom:8px;">快速切换性格模板（选择后可在下方任意字段微调）</div>
+      <div class="persona-preset-grid">
+        ${Object.entries(PERSONA_PRESETS).map(([k, v]) => `
+          <button class="persona-preset-btn ${d.presetId===k?'active':''}" onclick="applyPersonaPresetToDraft('${k}')">
+            <div style="font-size:13px;font-weight:700;margin-bottom:2px;">${v.label}</div>
+            <div style="font-size:11px;color:var(--text-muted);">${v.desc}</div>
+          </button>
+        `).join('')}
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">助手昵称</label><input class="input" id="cp-name" value="${esc(d.name)}"></div>
+        <div class="form-group"><label class="form-label">对你的称呼</label><input class="input" id="cp-user" value="${esc(d.userNickname)}" placeholder="同学 / 老板 / 搭档"></div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">选择专属头像</label>
+        <div class="emoji-picker-row">
+          ${avatars.map(em => `<button class="emoji-opt ${d.avatar===em?'active':''}" onclick="syncDraftFromInputs();draftProfile.avatar='${em}';renderAiCustomizeModal();">${em}</button>`).join('')}
+        </div>
+      </div>
+      <div class="form-group"><label class="form-label">角色定位头衔</label><input class="input" id="cp-role" value="${esc(d.roleTitle)}"></div>
+      <div class="form-group"><label class="form-label">性格背景与核心设定</label><textarea class="textarea" rows="3" id="cp-bio">${esc(d.personalityBio)}</textarea></div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">沟通语气</label><input class="input" id="cp-tone" value="${esc(d.tone)}"></div>
+        <div class="form-group"><label class="form-label">回复篇幅偏好</label><input class="input" id="cp-verb" value="${esc(d.verbosity)}"></div>
+      </div>
+      <div class="form-group" style="margin-bottom:0;"><label class="form-label">专属结尾口头禅</label><input class="input" id="cp-catch" value="${esc(d.catchphrase)}"></div>
+    `;
+  } else if (customTab === 'io') {
+    bodyHtml = `
+      <div style="padding:10px 12px;background:var(--primary-soft);border-radius:10px;font-size:12px;margin-bottom:13px;line-height:1.5;">
+        📐 在这里定制你与助手之间的 <b>输入速记语法</b> 和 <b>回复输出排版结构</b>（系统底层 JSON 自动分类入库能力始终保留）。
+      </div>
+      <div class="form-group"><label class="form-label">1. 输入格式理解规则（告诉 AI 你习惯怎么输入）</label><textarea class="textarea" rows="3" id="cp-in-guide">${esc(d.inputFormatGuide)}</textarea></div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">输入框提示语 (Placeholder)</label><input class="input" id="cp-in-ph" value="${esc(d.inputPlaceholder)}"></div>
+        <div class="form-group"><label class="form-label">「一键插入格式」快捷模板</label><input class="input" id="cp-in-tpl" value="${esc(d.quickInputTemplate)}"></div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">2. 上下文自动附带选项（发送请求时自动携带哪些本地数据）</label>
+        <div style="display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;padding:8px 10px;background:var(--bg-subtle);border-radius:10px;">
+          <label style="display:flex;align-items:center;gap:5px;cursor:pointer;"><input type="checkbox" id="cp-cf-plans" ${d.contextFlags.plans?'checked':''}> 已有学习计划</label>
+          <label style="display:flex;align-items:center;gap:5px;cursor:pointer;"><input type="checkbox" id="cp-cf-tasks" ${d.contextFlags.tasks?'checked':''}> 当前待办任务</label>
+          <label style="display:flex;align-items:center;gap:5px;cursor:pointer;"><input type="checkbox" id="cp-cf-eb" ${d.contextFlags.ebbinghaus?'checked':''}> 艾宾浩斯规则</label>
+          <label style="display:flex;align-items:center;gap:5px;cursor:pointer;"><input type="checkbox" id="cp-cf-mood" ${d.contextFlags.mood?'checked':''}> 今日精力状态</label>
+        </div>
+      </div>
+      <div class="form-group"><label class="form-label">3. 输出格式模板（控制 AI 回复分段与排版格式）</label><textarea class="textarea" rows="4" id="cp-out-tpl">${esc(d.outputFormatTemplate)}</textarea></div>
+      <div class="form-group" style="margin-bottom:0;"><label class="form-label">4. 额外定制拆解规则（如默认时段、子任务数量限制等）</label><textarea class="textarea" rows="3" id="cp-rules">${esc(d.extraRules)}</textarea></div>
+    `;
+  } else {
+    const promptPreview = buildLlmSystemPrompt(d);
+    bodyHtml = `
+      <p style="font-size:12.5px;color:var(--text-secondary);margin-bottom:8px;">以下为当前人设与格式配置实时生成的 <b>System Prompt</b>（每次提问时自动发送给您的 LLM）：</p>
+      <pre class="prompt-preview-pre">${esc(promptPreview)}</pre>
+      <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;">
+        <button class="btn btn-sm btn-secondary" onclick="exportProfileJson()">📤 导出人设模板 JSON</button>
+        <label class="btn btn-sm btn-secondary" style="cursor:pointer;">📥 导入人设模板<input type="file" accept=".json" style="display:none" onchange="importProfileJson(event)"></label>
+      </div>
+    `;
+  }
+
+  openModal(`
+    <div class="modal-head">
+      <div style="display:flex;align-items:center;gap:8px;"><span>${d.avatar}</span><span>助手人设与输入输出格式定制</span></div>
+      <button onclick="closeModal()">${icon('x')}</button>
+    </div>
+    <div style="padding:10px 18px 0;border-bottom:1px solid var(--border);background:var(--bg-subtle);">
+      <div class="segmented" style="margin-bottom:10px;">
+        <button class="${customTab==='persona'?'active':''}" onclick="syncDraftFromInputs();customTab='persona';renderAiCustomizeModal();">🎭 性格与人设</button>
+        <button class="${customTab==='io'?'active':''}" onclick="syncDraftFromInputs();customTab='io';renderAiCustomizeModal();">📐 输入输出格式</button>
+        <button class="${customTab==='preview'?'active':''}" onclick="syncDraftFromInputs();customTab='preview';renderAiCustomizeModal();">👁️ Prompt 预览</button>
+      </div>
+    </div>
+    <div class="modal-body">${bodyHtml}</div>
+    <div class="modal-foot">
+      <button class="btn btn-secondary" style="margin-right:auto;" onclick="draftProfile=JSON.parse(JSON.stringify(DEFAULT_AI_PROFILE));renderAiCustomizeModal();showToast('已重置为默认模板');">🔄 恢复默认模板</button>
+      <button class="btn btn-secondary" onclick="closeModal()">取消</button>
+      <button class="btn btn-primary" onclick="saveAiCustomProfile()">💾 保存并立即生效</button>
+    </div>
+  `);
+}
+
+function saveAiCustomProfile() {
+  syncDraftFromInputs();
+  state.aiProfile = JSON.parse(JSON.stringify(draftProfile));
+  saveState();
+  closeModal();
+  renderCurrentPage();
+  if (document.getElementById('drawer-backdrop').classList.contains('open')) renderAiDrawerContent();
+  showToast(`专属助手「${state.aiProfile.name}」人设与格式已生效！`, state.aiProfile.avatar);
+}
+
+function exportProfileJson() {
+  syncDraftFromInputs();
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(draftProfile, null, 2)], { type: 'application/json' }));
+  a.download = `studyflow-persona-${draftProfile.presetId || 'custom'}.json`;
+  a.click();
+}
+function importProfileJson(e) {
+  const f = e.target.files?.[0]; if (!f) return;
+  const r = new FileReader();
+  r.onload = ev => {
+    try {
+      const p = JSON.parse(ev.target.result);
+      if (p && p.name && p.outputFormatTemplate) {
+        draftProfile = { ...DEFAULT_AI_PROFILE, ...p };
+        renderAiCustomizeModal();
+        showToast('人设模板已导入，记得点击保存');
+      }
+    } catch { showToast('文件格式不正确', '⚠️'); }
+  };
+  r.readAsText(f);
+}
+
+function insertQuickInputFormat(fromDrawer = false) {
+  const el = document.getElementById(fromDrawer ? 'ai-drawer-input' : 'ai-page-input');
+  if (!el) return;
+  el.value = state.aiProfile.quickInputTemplate || '【科目】学习内容 @明天晚上20:00 #45分钟 !高优先';
+  el.focus();
+}
+
+// ==================== 6. Global Chrome & Navigation ====================
 function renderGlobalChrome() {
   document.getElementById('btn-collapse-sidebar').innerHTML = icon('sidebar', 'icon-sm');
   document.getElementById('btn-mobile-menu').innerHTML = icon('menu');
@@ -884,7 +965,7 @@ function renderGlobalChrome() {
 
   const navItems = [
     { group: '智能规划入口', items: [
-      { id: 'p0', icon: 'sparkles', label: 'AI 规划助手 (LLM)', isAi: true },
+      { id: 'p0', icon: 'sparkles', label: 'AI 规划助手', isAi: true },
       { id: 'p1', icon: 'home', label: '今日仪表盘', badgeId: 'nav-badge-today' },
       { id: 'p2', icon: 'map', label: '学习计划路线', badgeId: 'nav-badge-plans' },
       { id: 'p3', icon: 'calendar', label: '日历时间块' },
@@ -916,21 +997,20 @@ function renderGlobalChrome() {
 function applyThemeSettings() {
   document.documentElement.setAttribute('data-theme', state.settings.theme === 'dark' ? 'dark' : 'light');
   document.documentElement.style.setProperty('--primary', state.settings.accent || '#2563eb');
-  const btn = document.getElementById('theme-toggle-btn');
-  if (btn) btn.innerHTML = icon(state.settings.theme === 'dark' ? 'sun' : 'moon');
+  const btn = document.getElementById('theme-toggle-btn'); if (btn) btn.innerHTML = icon(state.settings.theme === 'dark' ? 'sun' : 'moon');
 }
 function toggleDarkMode() { state.settings.theme = state.settings.theme==='dark'?'light':'dark'; applyThemeSettings(); saveState(); showToast('主题已切换'); if(state.currentPage==='p7')renderCurrentPage(); }
 function toggleDeviceSim() { const s = document.body.classList.toggle('mobile-sim'); toggleMobileSidebar(false); updateDeviceSimBtn(); showToast(s?'手机端 390px 预览':'PC 桌面端视图'); }
 function updateDeviceSimBtn() { const s = document.body.classList.contains('mobile-sim'), b = document.getElementById('btn-sim-device'); if(b){b.classList.toggle('active',s);b.innerHTML=icon(s?'monitor':'smartphone');} }
 function toggleMobileSidebar(open) { document.getElementById('sidebar').classList.toggle('mobile-open', open); document.getElementById('mobile-drawer-overlay').classList.toggle('open', open); }
 
-const PAGE_TITLES = { p0:'AI 规划助手 (LLM)', p1:'今日仪表盘', p2:'学习计划与路线图', p3:'日历与时间块日程', p4:'沉浸专注中心', p5:'模板与资源市集', p6:'数据复盘与报告', p7:'个人设置与数据仓' };
+const PAGE_TITLES = { p0:'AI 规划助手', p1:'今日仪表盘', p2:'学习计划与路线图', p3:'日历与时间块日程', p4:'沉浸专注中心', p5:'模板与资源市集', p6:'数据复盘与报告', p7:'个人设置与数据仓' };
 function navigate(page, extra = {}) {
   state.currentPage = page;
   if (extra.planId !== undefined) state.selectedPlanId = extra.planId;
   saveState(); toggleMobileSidebar(false);
   document.querySelectorAll('.nav-item, .mobile-tab').forEach(el => el.classList.toggle('active', el.dataset.page === page));
-  document.getElementById('header-page-title').textContent = PAGE_TITLES[page] || 'StudyFlow';
+  document.getElementById('header-page-title').textContent = page==='p0' ? state.aiProfile.name : (PAGE_TITLES[page] || 'StudyFlow');
   const mc = document.getElementById('main-content');
   mc.classList.toggle('ai-full-mode', page === 'p0'); mc.scrollTop = 0;
   renderCurrentPage(); updateMiniTimerVisibility();
@@ -944,10 +1024,18 @@ function getPlanProgress(pid) { const l = state.tasks.filter(t => t.planId === p
 function getMilestoneProgress(mid) { const l = state.tasks.filter(t => t.milestoneId === mid); if (!l.length) return {pct:0,done:0,total:0}; const d = l.filter(t=>t.done).length; return {pct:Math.round((d/l.length)*100),done:d,total:l.length}; }
 function showToast(msg, emoji = '✨') { const w = document.getElementById('toast-wrap'), el = document.createElement('div'); el.className = 'toast-item'; el.innerHTML = `<span>${emoji}</span><span>${esc(msg)}</span>`; w.appendChild(el); setTimeout(()=>{el.style.opacity='0';el.style.transition='0.2s';setTimeout(()=>el.remove(),220);}, 2500); }
 
-// ==================== 5. P0 AI 对话界面渲染 ====================
+// ==================== 7. P0 对话渲染 (带人设头像、分段高亮、格式插入) ====================
+function formatAiReplyHtml(raw) {
+  return esc(raw)
+    .replace(/\*\*(.*?)\*\*/g, '<b>$1</b>')
+    .replace(/【([^】]+)】/g, '<span class="reply-sec-badge">【$1】</span>')
+    .replace(/\n/g, '<br>');
+}
+
 function renderAiMessageBubble(m, isDrawer = false) {
   if (m.role === 'user') return `<div class="msg-row user"><div class="msg-bubble">${esc(m.text)}</div></div>`;
-  const formattedText = esc(m.text).replace(/\*\*(.*?)\*\*/g, '<b>$1</b>').replace(/\n/g, '<br>');
+  const prof = state.aiProfile;
+  const formattedText = formatAiReplyHtml(m.text);
   let cardsHtml = '';
 
   if (m.actions && m.actions.length) {
@@ -955,54 +1043,40 @@ function renderAiMessageBubble(m, isDrawer = false) {
     cardsHtml = `
       <div class="ai-parsed-card">
         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;font-size:12px;">
-          <span style="font-weight:700;color:var(--primary);">${hasFilterOnly ? '🔍 智能筛选结果' : (m.undone ? '⚪ 已撤销写入' : (m.committed ? '✅ 已由 LLM 自动分类入库' : '📋 结构化分类草稿'))}</span>
+          <span style="font-weight:700;color:var(--primary);">${hasFilterOnly ? '🔍 智能筛选结果' : (m.undone ? '⚪ 已撤销写入' : (m.committed ? '✅ 已按规则自动分类入库' : '📋 结构化分类草稿'))}</span>
           <div style="display:flex;align-items:center;gap:6px;">
             ${m.modelUsed ? `<span class="tag">${esc(m.modelUsed)}</span>` : ''}
             ${m.committed && !m.undone ? `<button class="btn btn-sm btn-ghost" style="height:24px;font-size:11px;color:var(--danger);" onclick="undoAiMessage('${m.id}')">${icon('undo','icon-sm')} 撤销</button>` : ''}
           </div>
         </div>
         ${m.actions.map(act => {
-          if (act.kind === 'create_plan') {
-            return `<div class="ai-action-item" style="border-left:3px solid ${act.color||'#2563eb'};"><div style="display:flex;justify-content:space-between;margin-bottom:4px;"><span class="tag tag-primary">🗺️ 计划 · ${esc(act.category)}</span><span style="font-size:11px;color:var(--text-muted);">${act.days||14}天</span></div><b>${esc(act.planTitle)}</b><div style="font-size:11.5px;color:var(--text-secondary);margin-top:3px;">拆解 ${(act.milestones||[]).length} 个阶段 · 每日 ${String(act.startHour??20).padStart(2,'0')}:00 · ${act.dailyMin||60}m</div></div>`;
-          } else if (act.kind === 'create_task') {
-            return `<div class="ai-action-item"><div style="display:flex;justify-content:space-between;margin-bottom:4px;gap:4px;flex-wrap:wrap;"><span class="tag tag-primary">📋 任务 · ${esc(act.category)}</span><div>${act.priority==='high'?'<span class="tag tag-danger">高优先</span>':''} ${act.isEbbinghaus?'<span class="tag tag-purple">🔄 艾宾浩斯</span>':''}</div></div><b>${esc(act.title)}</b><div style="font-size:11px;color:var(--text-muted);margin-top:3px;">归属：${esc(act.planTitle||'综合学习')} · ${act.date?`📅 ${act.date} ${act.startHour?act.startHour+':00':''}`:'📦 未排期池'} · ${act.estMinutes||45}m</div></div>`;
-          } else if (act.kind === 'filter_view') {
-            const matchedTasks = (act.matchedTaskIds || []).map(id => state.tasks.find(t => t.id === id)).filter(Boolean);
-            const matchedPlans = (act.matchedPlanIds || []).map(id => state.plans.find(p => p.id === id)).filter(Boolean);
-            return `
-              <div class="ai-action-item" style="border-left:3px solid var(--purple);">
-                <div style="font-weight:700;margin-bottom:6px;">🎯 ${esc(act.filterTitle || '筛选结果')} (${matchedTasks.length} 项任务)</div>
-                ${matchedPlans.map(p => `<div style="padding:5px 8px;background:var(--primary-soft);border-radius:6px;margin-bottom:5px;font-size:12px;cursor:pointer;" onclick="${isDrawer?'closeDrawer();':''}navigate('p2',{planId:'${p.id}'})">🗺️ 计划：<b>${esc(p.title)}</b> (${getPlanProgress(p.id).pct}%) →</div>`).join('')}
-                ${matchedTasks.length === 0 ? '<div style="font-size:12px;color:var(--text-muted);">未找到符合该条件的任务</div>' : matchedTasks.map(t => `
-                  <div style="display:flex;align-items:center;gap:8px;padding:6px 0;border-top:1px dashed var(--border);">
-                    <button class="checkbox-circle ${t.done?'checked':''}" style="width:16px;height:16px;border-radius:4px;" onclick="toggleTaskDone('${t.id}');${isDrawer?'renderAiDrawerContent();':''}">${t.done?icon('check','icon-sm'):''}</button>
-                    <div style="flex:1;min-width:0;${t.done?'text-decoration:line-through;color:var(--text-muted);':''}"><b>${esc(t.title)}</b> <span style="font-size:11px;color:var(--text-muted);">(${t.date||'未排期'} · ${t.priority})</span></div>
-                    ${!t.done?`<button class="btn btn-sm btn-secondary" style="height:24px;font-size:11px;" onclick="${isDrawer?'closeDrawer();':''}launchFocusForTask('${t.id}')">专注</button>`:''}
-                  </div>
-                `).join('')}
-              </div>
-            `;
-          } else if (act.kind === 'update_tasks') {
-            return `<div class="ai-action-item" style="border-left:3px solid var(--primary);"><span class="tag tag-primary">✏️ 批量更新任务</span> <span style="font-size:12px;">已修改 ${(act.updates||[]).length} 项任务的排期或状态</span></div>`;
-          } else if (act.kind === 'log_focus') {
-            return `<div class="ai-action-item" style="border-left:3px solid var(--success);"><span class="tag tag-success">⏱️ 学习复盘 +${act.minutes}m</span> ${act.mood?`<span class="tag tag-warning">状态:${act.mood}</span>`:''}<div style="font-size:12px;margin-top:4px;color:var(--text-secondary);">${esc(act.note)}</div></div>`;
-          } else if (act.kind === 'add_wish') {
-            return `<div class="ai-action-item" style="border-left:3px solid var(--warning);"><span class="tag tag-warning">🎁 愿望单激励</span> <b>${esc(act.itemTitle)}</b> (${esc(act.priceText)})</div>`;
+          if (act.kind === 'create_plan') return `<div class="ai-action-item" style="border-left:3px solid ${act.color||'#2563eb'};"><div style="display:flex;justify-content:space-between;margin-bottom:4px;"><span class="tag tag-primary">🗺️ 计划 · ${esc(act.category)}</span><span style="font-size:11px;color:var(--text-muted);">${act.days||14}天</span></div><b>${esc(act.planTitle)}</b><div style="font-size:11.5px;color:var(--text-secondary);margin-top:3px;">拆解 ${(act.milestones||[]).length} 个阶段 · 每日 ${String(act.startHour??20).padStart(2,'0')}:00 · ${act.dailyMin||60}m</div></div>`;
+          if (act.kind === 'create_task') return `<div class="ai-action-item"><div style="display:flex;justify-content:space-between;margin-bottom:4px;gap:4px;flex-wrap:wrap;"><span class="tag tag-primary">📋 任务 · ${esc(act.category)}</span><div>${act.priority==='high'?'<span class="tag tag-danger">高优先</span>':''} ${act.isEbbinghaus?'<span class="tag tag-purple">🔄 艾宾浩斯</span>':''}</div></div><b>${esc(act.title)}</b><div style="font-size:11px;color:var(--text-muted);margin-top:3px;">归属：${esc(act.planTitle||'综合学习')} · ${act.date?`📅 ${act.date} ${act.startHour?act.startHour+':00':''}`:'📦 未排期池'} · ${act.estMinutes||45}m</div></div>`;
+          if (act.kind === 'filter_view') {
+            const mt = (act.matchedTaskIds||[]).map(id=>state.tasks.find(t=>t.id===id)).filter(Boolean);
+            return `<div class="ai-action-item" style="border-left:3px solid var(--purple);"><div style="font-weight:700;margin-bottom:6px;">🎯 ${esc(act.filterTitle||'筛选结果')} (${mt.length} 项)</div>${mt.length===0?'<div style="font-size:12px;color:var(--text-muted);">未命中符合条件的任务</div>':mt.map(t=>`<div style="display:flex;align-items:center;gap:8px;padding:6px 0;border-top:1px dashed var(--border);"><button class="checkbox-circle ${t.done?'checked':''}" style="width:16px;height:16px;border-radius:4px;" onclick="toggleTaskDone('${t.id}');${isDrawer?'renderAiDrawerContent();':''}">${t.done?icon('check','icon-sm'):''}</button><div style="flex:1;min-width:0;${t.done?'text-decoration:line-through;color:var(--text-muted);':''}"><b>${esc(t.title)}</b> <span style="font-size:11px;color:var(--text-muted);">(${t.date||'未排期'})</span></div>${!t.done?`<button class="btn btn-sm btn-secondary" style="height:24px;font-size:11px;" onclick="${isDrawer?'closeDrawer();':''}launchFocusForTask('${t.id}')">专注</button>`:''}</div>`).join('')}</div>`;
           }
+          if (act.kind === 'update_tasks') return `<div class="ai-action-item" style="border-left:3px solid var(--primary);"><span class="tag tag-primary">✏️ 批量更新</span> 已修改 ${(act.updates||[]).length} 项任务</div>`;
+          if (act.kind === 'log_focus') return `<div class="ai-action-item" style="border-left:3px solid var(--success);"><span class="tag tag-success">⏱️ 复盘 +${act.minutes}m</span> ${act.mood?`<span class="tag tag-warning">${act.mood}</span>`:''}<div style="font-size:12px;margin-top:4px;color:var(--text-secondary);">${esc(act.note)}</div></div>`;
+          if (act.kind === 'add_wish') return `<div class="ai-action-item" style="border-left:3px solid var(--warning);"><span class="tag tag-warning">🎁 愿望激励</span> <b>${esc(act.itemTitle)}</b> (${esc(act.priceText)})</div>`;
           return '';
         }).join('')}
         ${!hasFilterOnly && !m.committed && !m.undone ? `<button class="btn btn-sm btn-primary" style="width:100%;margin-top:4px;" onclick="commitAiActions('${m.id}');${isDrawer?'renderAiDrawerContent();':''}renderCurrentPage();showToast('已确认入库');">✅ 确认分类入库</button>` : ''}
-        ${m.rawJson ? `<details class="llm-json-debug"><summary style="cursor:pointer;">查看 LLM 原始结构化输出 JSON</summary><pre>${esc(m.rawJson)}</pre></details>` : ''}
+        ${m.rawJson ? `<details class="llm-json-debug"><summary style="cursor:pointer;">查看 LLM 原始 JSON 响应</summary><pre>${esc(m.rawJson)}</pre></details>` : ''}
       </div>
     `;
   }
 
   return `
     <div class="msg-row ai">
-      <div class="ai-avatar">${icon('sparkles', 'icon-sm')}</div>
+      <div class="ai-avatar">${esc(prof.avatar || '🎓')}</div>
       <div class="msg-bubble">
+        <div style="font-size:11px;color:var(--text-muted);margin-bottom:4px;display:flex;justify-content:space-between;">
+          <span><b>${esc(prof.name)}</b> · ${esc(prof.roleTitle)}</span>
+          <span>${esc(m.timestamp || '')}</span>
+        </div>
         <div>${formattedText}</div>
-        ${m.isError ? `<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;"><button class="btn btn-sm btn-primary" onclick="openLlmConfigModal()">🔑 检查 API Key</button><button class="btn btn-sm btn-secondary" onclick="sendAiPrompt('${esc(m.retryText||'')}',${isDrawer},false)">🔄 重试请求</button></div>` : ''}
+        ${m.isError ? `<div style="margin-top:10px;display:flex;gap:8px;"><button class="btn btn-sm btn-primary" onclick="openLlmConfigModal()">🔑 检查 API Key</button><button class="btn btn-sm btn-secondary" onclick="sendAiPrompt('${esc(m.retryText||'')}',${isDrawer},false)">🔄 重试</button></div>` : ''}
         ${cardsHtml}
       </div>
     </div>
@@ -1013,11 +1087,11 @@ const AI_PROMPTS = [
   '用两周学完 Python 数据分析，每天晚上8点学1小时',
   '明天上午复习操作系统进程调度，挺急的，另外有空整理React笔记',
   '帮我筛选出所有高优先级还没完成的任务',
-  '今晚背50个雅思核心单词，开启艾宾浩斯复习',
-  '刚才专注学了45分钟二叉树，感觉递归还有点绕，今天有点累'
+  '今晚背50个雅思核心单词，开启艾宾浩斯复习'
 ];
 
 function renderP0() {
+  const prof = state.aiProfile;
   const hasKey = !!(state.llmConfig.apiKey && state.llmConfig.apiKey.trim());
   const todayTasks = state.tasks.filter(t => t.date === TODAY);
   const ebTasks = state.tasks.filter(t => t.isEbbinghaus && !t.done);
@@ -1026,50 +1100,63 @@ function renderP0() {
       <div class="card ai-chat-card">
         <div class="ai-chat-head">
           <div style="display:flex;align-items:center;gap:10px;">
-            <div class="ai-avatar">${icon('sparkles', 'icon-sm')}</div>
+            <div class="ai-avatar">${esc(prof.avatar || '🎓')}</div>
             <div>
-              <div style="font-size:14px;font-weight:800;">知途 AI 规划助手 <span class="tag ${hasKey?'tag-success':'tag-warning'}" style="margin-left:4px;">${hasKey ? `${esc(state.llmConfig.model)} 已接入` : '未配置 API Key'}</span></div>
-              <div style="font-size:11px;color:var(--text-muted);">直接输入自然语言，LLM 实时理解上下文并自动分类、筛选、建计划</div>
+              <div style="font-size:14px;font-weight:800;">${esc(prof.name)} <span class="tag ${hasKey?'tag-success':'tag-warning'}" style="margin-left:4px;">${hasKey ? `${esc(state.llmConfig.model)} 已接入` : '未配置 API Key'}</span></div>
+              <div style="font-size:11px;color:var(--text-muted);">人设：${esc(prof.roleTitle)} · 称呼：${esc(prof.userNickname)}</div>
             </div>
           </div>
-          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">
             <div class="toggle-switch" onclick="state.aiAutoCommit=!state.aiAutoCommit;saveState();renderCurrentPage();">
               <div class="toggle-track ${state.aiAutoCommit?'on':''}"><div class="toggle-thumb"></div></div>
               <span>自动入库</span>
             </div>
-            <button class="btn btn-sm ${hasKey?'btn-secondary':'btn-primary'}" onclick="openLlmConfigModal()">${icon('key','icon-sm')} ${hasKey?'模型设置':'接入 API Key'}</button>
+            <button class="btn btn-sm btn-secondary" onclick="openAiCustomizeModal('persona')">🎭 人设与格式</button>
+            <button class="btn btn-sm ${hasKey?'btn-secondary':'btn-primary'}" onclick="openLlmConfigModal()">${icon('key','icon-sm')} ${hasKey?'API':'接入 Key'}</button>
             <button class="btn btn-sm btn-ghost" onclick="clearAiChat()">清空</button>
           </div>
         </div>
 
         ${!hasKey ? `
           <div class="ai-key-banner">
-            <span>🔑 <b>尚未填写您的 LLM API Key</b>：支持 DeepSeek / OpenAI / Kimi / 通义千问 / 智谱等。</span>
-            <button class="btn btn-sm btn-primary" onclick="openLlmConfigModal()">立即填写 Key →</button>
+            <span>🔑 <b>尚未填写 LLM API Key</b>：填入后即可按你定制的「${esc(prof.name)}」性格与输出格式自动归类记录。</span>
+            <button class="btn btn-sm btn-primary" onclick="openLlmConfigModal()">立即配置 Key →</button>
           </div>
         ` : ''}
 
         <div class="ai-messages" id="ai-page-messages">${state.aiMessages.map(m => renderAiMessageBubble(m, false)).join('')}</div>
-        <div class="ai-prompt-chips">${AI_PROMPTS.map(p => `<button class="prompt-chip" onclick="sendAiPrompt('${esc(p)}', false)">✨ ${esc(p.slice(0, 22))}...</button>`).join('')}</div>
+        <div class="ai-prompt-chips">
+          <button class="prompt-chip fmt-tpl" onclick="insertQuickInputFormat(false)">📝 插入输入格式模板</button>
+          ${AI_PROMPTS.map(p => `<button class="prompt-chip" onclick="sendAiPrompt('${esc(p)}', false)">✨ ${esc(p.slice(0, 20))}...</button>`).join('')}
+        </div>
         <div class="ai-composer">
           <div class="ai-input-box">
-            <textarea id="ai-page-input" rows="2" placeholder="输入笼统的学习计划、待办、筛选条件或复盘感受（Enter 发送）..." onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendAiPrompt(null,false);}"></textarea>
+            <textarea id="ai-page-input" rows="2" placeholder="${esc(prof.inputPlaceholder)}" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendAiPrompt(null,false);}"></textarea>
             <button class="btn btn-primary" style="height:36px;padding:0 15px;" onclick="sendAiPrompt(null,false)">${icon('send','icon-sm')} 发送</button>
           </div>
         </div>
       </div>
 
       <div class="card ai-radar-card">
-        <div class="ai-chat-head" style="padding:13px 15px;"><div class="section-title" style="font-size:14px;">📡 实时分类归档雷达</div></div>
+        <div class="ai-chat-head" style="padding:13px 15px;"><div class="section-title" style="font-size:14px;">🎭 专属配置与归档雷达</div></div>
         <div class="ai-radar-body">
+          <div style="padding:11px;border-radius:12px;background:var(--primary-soft);border:1px solid var(--primary-border);margin-bottom:12px;font-size:12px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">
+              <b>${esc(prof.avatar)} ${esc(prof.name)}</b>
+              <button style="color:var(--primary);font-weight:700;font-size:11px;" onclick="openAiCustomizeModal('io')">调整格式 →</button>
+            </div>
+            <div style="color:var(--text-secondary);font-size:11px;line-height:1.5;">语气：${esc(prof.tone)}</div>
+          </div>
+
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px;">
             <div class="card card-pad" style="padding:10px;cursor:pointer;" onclick="navigate('p1')"><div style="color:var(--text-muted);font-size:11px;">今日任务</div><b class="tnum" style="font-size:16px;">${todayTasks.length} 项</b></div>
             <div class="card card-pad" style="padding:10px;cursor:pointer;" onclick="navigate('p2')"><div style="color:var(--text-muted);font-size:11px;">活跃计划</div><b class="tnum" style="font-size:16px;">${state.plans.filter(p=>p.status==='active').length} 个</b></div>
             <div class="card card-pad" style="padding:10px;cursor:pointer;" onclick="navigate('p3')"><div style="color:var(--text-muted);font-size:11px;">艾宾浩斯待复习</div><b class="tnum" style="font-size:16px;color:var(--purple);">${ebTasks.length} 项</b></div>
             <div class="card card-pad" style="padding:10px;cursor:pointer;" onclick="navigate('p5')"><div style="color:var(--text-muted);font-size:11px;">愿望单激励</div><b class="tnum" style="font-size:16px;color:var(--warning);">${state.wishlist.length} 个</b></div>
           </div>
+
           <div style="font-size:12px;font-weight:700;margin-bottom:8px;">📋 今日日程实时映射</div>
-          ${todayTasks.slice(0, 7).map(t => `
+          ${todayTasks.slice(0, 6).map(t => `
             <div style="padding:8px 10px;border:1px solid var(--border);border-radius:9px;margin-bottom:7px;font-size:12px;display:flex;align-items:center;gap:8px;">
               <button class="checkbox-circle ${t.done?'checked':''}" style="width:16px;height:16px;border-radius:5px;" onclick="toggleTaskDone('${t.id}')">${t.done?icon('check','icon-sm'):''}</button>
               <div style="flex:1;min-width:0;"><div style="font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;${t.done?'text-decoration:line-through;color:var(--text-muted);':''}">${esc(t.title)}</div><div style="font-size:10px;color:var(--text-muted);">${t.startHour?t.startHour+':00':'全天'} · ${t.estMinutes}m</div></div>
@@ -1083,130 +1170,74 @@ function renderP0() {
 
 function openAiQuickDrawer() { renderAiDrawerContent(); scrollAiChatBottom(true); }
 function renderAiDrawerContent() {
-  const hasKey = !!(state.llmConfig.apiKey && state.llmConfig.apiKey.trim());
+  const prof = state.aiProfile;
   openDrawer(`
     <div class="modal-head" style="background:linear-gradient(90deg, rgba(37,99,235,0.08), rgba(124,58,237,0.06));">
-      <div style="display:flex;align-items:center;gap:8px;"><div class="ai-avatar" style="width:28px;height:28px;border-radius:8px;">${icon('sparkles','icon-sm')}</div><div><div style="font-size:14px;font-weight:800;">AI 智能助手</div><div style="font-size:11px;color:var(--text-muted);font-weight:400;">${hasKey?esc(state.llmConfig.model):'未配置 API Key'}</div></div></div>
-      <div style="display:flex;gap:6px;"><button class="btn btn-sm btn-secondary" onclick="openLlmConfigModal()">🔑 Key</button><button class="btn btn-sm btn-secondary" onclick="closeDrawer();navigate('p0');">全屏</button><button onclick="closeDrawer()">${icon('x')}</button></div>
+      <div style="display:flex;align-items:center;gap:8px;"><div class="ai-avatar" style="width:28px;height:28px;border-radius:8px;font-size:15px;">${esc(prof.avatar)}</div><div><div style="font-size:14px;font-weight:800;">${esc(prof.name)}</div><div style="font-size:11px;color:var(--text-muted);font-weight:400;">${esc(prof.roleTitle)}</div></div></div>
+      <div style="display:flex;gap:5px;"><button class="btn btn-sm btn-secondary" onclick="openAiCustomizeModal('persona')">🎭 定制</button><button class="btn btn-sm btn-secondary" onclick="closeDrawer();navigate('p0');">全屏</button><button onclick="closeDrawer()">${icon('x')}</button></div>
     </div>
     <div class="ai-messages" id="ai-drawer-messages" style="padding:14px;">${state.aiMessages.map(m => renderAiMessageBubble(m, true)).join('')}</div>
-    <div class="ai-prompt-chips">${AI_PROMPTS.slice(0,3).map(p=>`<button class="prompt-chip" onclick="sendAiPrompt('${esc(p)}',true)">✨ ${esc(p.slice(0,18))}...</button>`).join('')}</div>
-    <div class="ai-composer"><div class="ai-input-box"><textarea id="ai-drawer-input" rows="2" placeholder="用自然语言记录或筛选..." onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendAiPrompt(null,true);}"></textarea><button class="btn btn-primary" style="height:34px;padding:0 13px;" onclick="sendAiPrompt(null,true)">${icon('send','icon-sm')}</button></div></div>
+    <div class="ai-prompt-chips"><button class="prompt-chip fmt-tpl" onclick="insertQuickInputFormat(true)">📝 插入格式</button>${AI_PROMPTS.slice(0,2).map(p=>`<button class="prompt-chip" onclick="sendAiPrompt('${esc(p)}',true)">✨ ${esc(p.slice(0,16))}...</button>`).join('')}</div>
+    <div class="ai-composer"><div class="ai-input-box"><textarea id="ai-drawer-input" rows="2" placeholder="${esc(prof.inputPlaceholder)}" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendAiPrompt(null,true);}"></textarea><button class="btn btn-primary" style="height:34px;padding:0 13px;" onclick="sendAiPrompt(null,true)">${icon('send','icon-sm')}</button></div></div>
   `);
 }
-function clearAiChat() { state.aiMessages = [createInitialState().aiMessages[0]]; saveState(); renderCurrentPage(); showToast('对话已重置'); }
+function clearAiChat() {
+  const p = state.aiProfile;
+  state.aiMessages = [{ id: 'm_welcome', role: 'ai', timestamp: '现在', actions: [], committed: false, undone: false, text: `你好，${p.userNickname}！我是 **${p.name}**，已准备好按你的格式为你分类规划。${p.catchphrase}` }];
+  saveState(); renderCurrentPage(); showToast('对话已重置');
+}
 
 function openLlmConfigModal() {
   const c = state.llmConfig;
   openModal(`
     <div class="modal-head"><span>🔑 接入您的 LLM 大模型 API Key</span><button onclick="closeModal()">${icon('x')}</button></div>
     <div class="modal-body">
-      <div style="padding:10px 12px;background:var(--primary-soft);border-radius:10px;font-size:12px;margin-bottom:13px;line-height:1.5;">
-        🔒 <b>纯前端隐私承诺：</b>您的 API Key 仅保存在当前浏览器的 <code>localStorage</code> 中，由浏览器直接向您指定的模型服务商发起请求，不经由任何中间服务器。
-      </div>
-      <div class="form-group">
-        <label class="form-label">快速选择模型服务商预设</label>
-        <select class="select" id="f-llm-preset" onchange="applyLlmPreset(this.value)">
-          ${Object.entries(LLM_PRESETS).map(([k, v]) => `<option value="${k}" ${c.preset===k?'selected':''}>${v.label}</option>`).join('')}
-        </select>
-      </div>
-      <div class="form-group"><label class="form-label">API Base URL (OpenAI 兼容格式)</label><input class="input" id="f-llm-url" value="${esc(c.baseUrl)}" placeholder="https://api.deepseek.com/v1"></div>
-      <div class="form-row">
-        <div class="form-group"><label class="form-label">模型名称 (Model)</label><input class="input" id="f-llm-model" value="${esc(c.model)}" placeholder="deepseek-chat"></div>
-        <div class="form-group"><label class="form-label">Temperature (建议 0.1~0.3)</label><input class="input" type="number" step="0.1" min="0" max="1" id="f-llm-temp" value="${c.temperature??0.2}"></div>
-      </div>
-      <div class="form-group" style="margin-bottom:6px;">
-        <label class="form-label">您的 API Key *</label>
-        <div style="display:flex;gap:6px;">
-          <input class="input" type="password" id="f-llm-key" value="${esc(c.apiKey)}" placeholder="sk-xxxxxxxxxxxxxxxx">
-          <button class="btn btn-secondary btn-sm" style="height:36px;" onclick="const i=document.getElementById('f-llm-key');i.type=i.type==='password'?'text':'password';">显隐</button>
-        </div>
-      </div>
+      <div style="padding:10px 12px;background:var(--primary-soft);border-radius:10px;font-size:12px;margin-bottom:13px;">🔒 API Key 仅保存在当前浏览器 <code>localStorage</code>，由浏览器直连服务商。</div>
+      <div class="form-group"><label class="form-label">选择模型服务商预设</label><select class="select" id="f-llm-preset" onchange="applyLlmPreset(this.value)">${Object.entries(LLM_PRESETS).map(([k,v])=>`<option value="${k}" ${c.preset===k?'selected':''}>${v.label}</option>`).join('')}</select></div>
+      <div class="form-group"><label class="form-label">API Base URL</label><input class="input" id="f-llm-url" value="${esc(c.baseUrl)}"></div>
+      <div class="form-row"><div class="form-group"><label class="form-label">模型名称</label><input class="input" id="f-llm-model" value="${esc(c.model)}"></div><div class="form-group"><label class="form-label">Temperature</label><input class="input" type="number" step="0.1" min="0" max="1" id="f-llm-temp" value="${c.temperature??0.25}"></div></div>
+      <div class="form-group" style="margin-bottom:6px;"><label class="form-label">API Key *</label><div style="display:flex;gap:6px;"><input class="input" type="password" id="f-llm-key" value="${esc(c.apiKey)}" placeholder="sk-..."><button class="btn btn-secondary btn-sm" style="height:36px;" onclick="const i=document.getElementById('f-llm-key');i.type=i.type==='password'?'text':'password';">显隐</button></div></div>
       <div id="llm-test-status" style="font-size:12px;margin-top:8px;"></div>
     </div>
-    <div class="modal-foot">
-      <button class="btn btn-secondary" style="margin-right:auto;" onclick="testLlmConnection()">🔌 测试连通性</button>
-      <button class="btn btn-secondary" onclick="closeModal()">取消</button>
-      <button class="btn btn-primary" onclick="saveLlmConfig()">保存并使用</button>
-    </div>
+    <div class="modal-foot"><button class="btn btn-secondary" style="margin-right:auto;" onclick="testLlmConnection()">🔌 测试连通性</button><button class="btn btn-secondary" onclick="closeModal()">取消</button><button class="btn btn-primary" onclick="saveLlmConfig()">保存并使用</button></div>
   `);
 }
-function applyLlmPreset(key) {
-  const p = LLM_PRESETS[key]; if (!p) return;
-  if (p.baseUrl) document.getElementById('f-llm-url').value = p.baseUrl;
-  if (p.model) document.getElementById('f-llm-model').value = p.model;
-}
-function saveLlmConfig() {
-  state.llmConfig = {
-    preset: document.getElementById('f-llm-preset').value,
-    baseUrl: document.getElementById('f-llm-url').value.trim(),
-    model: document.getElementById('f-llm-model').value.trim(),
-    temperature: Number(document.getElementById('f-llm-temp').value) || 0.2,
-    apiKey: document.getElementById('f-llm-key').value.trim()
-  };
-  saveState(); closeModal(); renderCurrentPage();
-  if (document.getElementById('drawer-backdrop').classList.contains('open')) renderAiDrawerContent();
-  showToast(state.llmConfig.apiKey ? `已接入 ${state.llmConfig.model} 大模型！` : '已清除 API Key');
-}
-async function testLlmConnection() {
-  const statusEl = document.getElementById('llm-test-status');
-  const baseUrl = document.getElementById('f-llm-url').value.trim();
-  const model = document.getElementById('f-llm-model').value.trim();
-  const apiKey = document.getElementById('f-llm-key').value.trim();
-  if (!apiKey || !baseUrl) { statusEl.innerHTML = '<span style="color:var(--danger);">请先填写 Base URL 与 API Key</span>'; return; }
-  statusEl.innerHTML = '<span style="color:var(--primary);">⏳ 正在发送测试请求...</span>';
-  const t0 = performance.now();
-  try {
-    const r = await fetch(`${baseUrl.replace(/\/$/,'')}/chat/completions`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${apiKey}` },
-      body: JSON.stringify({ model, messages: [{ role: 'user', content: 'hi' }], max_tokens: 8 })
-    });
-    const ms = Math.round(performance.now() - t0);
-    if (!r.ok) { const txt = await r.text().catch(()=>''); throw new Error(`HTTP ${r.status} ${txt.slice(0,100)}`); }
-    statusEl.innerHTML = `<span style="color:var(--success);font-weight:700;">✅ 连接成功！响应耗时 ${ms} ms（记得点击“保存并使用”）</span>`;
-  } catch (err) {
-    statusEl.innerHTML = `<span style="color:var(--danger);">❌ 连接失败：${esc(err.message)}</span>`;
-  }
-}
+function applyLlmPreset(key){ const p=LLM_PRESETS[key]; if(!p)return; if(p.baseUrl)document.getElementById('f-llm-url').value=p.baseUrl; if(p.model)document.getElementById('f-llm-model').value=p.model; }
+function saveLlmConfig(){ state.llmConfig={preset:document.getElementById('f-llm-preset').value,baseUrl:document.getElementById('f-llm-url').value.trim(),model:document.getElementById('f-llm-model').value.trim(),temperature:Number(document.getElementById('f-llm-temp').value)||0.25,apiKey:document.getElementById('f-llm-key').value.trim()}; saveState(); closeModal(); renderCurrentPage(); showToast('API 配置已保存'); }
+async function testLlmConnection(){ const st=document.getElementById('llm-test-status'), u=document.getElementById('f-llm-url').value.trim(), m=document.getElementById('f-llm-model').value.trim(), k=document.getElementById('f-llm-key').value.trim(); if(!k||!u){st.innerHTML='<span style="color:var(--danger)">请填写 URL 和 Key</span>';return;} st.innerHTML='⏳ 测试中...'; const t0=performance.now(); try{ const r=await fetch(`${u.replace(/\/$/,'')}/chat/completions`,{method:'POST',headers:{'Content-Type':'application/json','Authorization':`Bearer ${k}`},body:JSON.stringify({model:m,messages:[{role:'user',content:'hi'}],max_tokens:8})}); if(!r.ok)throw new Error(`HTTP ${r.status}`); st.innerHTML=`<span style="color:var(--success);font-weight:700;">✅ 连接成功 (${Math.round(performance.now()-t0)} ms)</span>`; }catch(e){ st.innerHTML=`<span style="color:var(--danger);">❌ ${esc(e.message)}</span>`; } }
 
-// ==================== 6. Ambience & Focus Timer (P4) ====================
+// ==================== 8. Ambience & Focus Timer (P4) ====================
 class AmbienceEngine {
   constructor() { this.ctx=null; this.channels={rain:0,cafe:0,fire:0,library:0}; this.nodes={}; }
   ensureCtx() { if(!this.ctx){const AC=window.AudioContext||window.webkitAudioContext; if(AC)this.ctx=new AC();} if(this.ctx?.state==='suspended')this.ctx.resume(); }
   setVolume(type, val) {
     this.channels[type]=Number(val);
-    if(val>0){
-      this.ensureCtx(); if(!this.ctx)return;
+    if(val>0){ this.ensureCtx(); if(!this.ctx)return;
       if(!this.nodes[type]){
         const len=this.ctx.sampleRate*2, buf=this.ctx.createBuffer(1,len,this.ctx.sampleRate), out=buf.getChannelData(0);
         let last=0; for(let i=0;i<len;i++){const w=Math.random()*2-1; out[i]=(last+0.04*w)/1.04; last=out[i];}
         const src=this.ctx.createBufferSource(); src.buffer=buf; src.loop=true;
         const flt=this.ctx.createBiquadFilter(); flt.type=type==='rain'?'bandpass':(type==='fire'?'lowpass':'lowshelf');
         flt.frequency.value=type==='rain'?1100:(type==='fire'?380:(type==='cafe'?650:900));
-        const g=this.ctx.createGain(); g.gain.value=(val/100)*0.25;
-        src.connect(flt); flt.connect(g); g.connect(this.ctx.destination); src.start(); this.nodes[type]={src,g};
+        const g=this.ctx.createGain(); g.gain.value=(val/100)*0.25; src.connect(flt); flt.connect(g); g.connect(this.ctx.destination); src.start(); this.nodes[type]={src,g};
       } else this.nodes[type].g.gain.value=(val/100)*0.25;
     } else if(this.nodes[type]) this.nodes[type].g.gain.value=0;
   }
-  playChime() {
-    try{ this.ensureCtx(); if(!this.ctx)return; [523.25,659.25,783.99].forEach((f,i)=>{ const o=this.ctx.createOscillator(),g=this.ctx.createGain(); o.frequency.value=f; const t=this.ctx.currentTime+i*0.14; g.gain.setValueAtTime(0.001,t); g.gain.exponentialRampToValueAtTime(0.16,t+0.05); g.gain.exponentialRampToValueAtTime(0.0001,t+0.8); o.connect(g); g.connect(this.ctx.destination); o.start(t); o.stop(t+0.85); }); }catch{}
-  }
+  playChime() { try{ this.ensureCtx(); if(!this.ctx)return; [523.25,659.25,783.99].forEach((f,i)=>{ const o=this.ctx.createOscillator(),g=this.ctx.createGain(); o.frequency.value=f; const t=this.ctx.currentTime+i*0.14; g.gain.setValueAtTime(0.001,t); g.gain.exponentialRampToValueAtTime(0.16,t+0.05); g.gain.exponentialRampToValueAtTime(0.0001,t+0.8); o.connect(g); g.connect(this.ctx.destination); o.start(t); o.stop(t+0.85); }); }catch{} }
 }
 const ambience = new AmbienceEngine();
 const timerState = { mode:'pomodoro', clockStyle:'ring', bgKey:'bgCafe', boundTaskId:'t2', running:false, isBreak:false, totalSec:1500, remainSec:1500, elapsedSec:0, intervalId:null, showMixer:false };
 function formatMMSS(s){ return `${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`; }
 function updateMiniTimerVisibility(){ const p=document.getElementById('mini-timer-pill'), t=document.getElementById('mini-timer-text'); if(!p)return; p.classList.toggle('visible',timerState.running&&state.currentPage!=='p4'); if(t)t.textContent=timerState.mode==='stopwatch'?formatMMSS(timerState.elapsedSec):formatMMSS(timerState.remainSec); }
 function setTimerMode(mode, cMin){ pauseTimer(); timerState.mode=mode; timerState.isBreak=false; timerState.elapsedSec=0; timerState.totalSec=mode==='pomodoro'?state.settings.pomodoroMin*60:(mode==='deep'?3000:(mode==='custom'?(cMin||35)*60:0)); timerState.remainSec=timerState.totalSec; renderCurrentPage(); }
-function startBreakTimer(){ pauseTimer(); timerState.mode='custom'; timerState.isBreak=true; timerState.elapsedSec=0; timerState.totalSec=state.settings.shortBreakMin*60; timerState.remainSec=timerState.totalSec; startTimer(); navigate('p4'); }
 function toggleTimer(){ timerState.running?pauseTimer():startTimer(); }
-function startTimer(){ if(timerState.running)return; timerState.running=true; timerState.intervalId=setInterval(()=>{ if(timerState.mode==='stopwatch')timerState.elapsedSec++; else{ timerState.remainSec--; timerState.elapsedSec++; if(timerState.remainSec<=0){ pauseTimer(); ambience.playChime(); if(timerState.isBreak){showToast('休息结束');resetTimer();} else openFocusCompleteModal(Math.max(1,Math.round(timerState.totalSec/60))); return; } } updateMiniTimerVisibility(); if(state.currentPage==='p4')updateP4ClockDom(); },1000); updateMiniTimerVisibility(); if(state.currentPage==='p4')renderCurrentPage(); }
+function startTimer(){ if(timerState.running)return; timerState.running=true; timerState.intervalId=setInterval(()=>{ if(timerState.mode==='stopwatch')timerState.elapsedSec++; else{ timerState.remainSec--; timerState.elapsedSec++; if(timerState.remainSec<=0){ pauseTimer(); ambience.playChime(); openFocusCompleteModal(Math.max(1,Math.round(timerState.totalSec/60))); return; } } updateMiniTimerVisibility(); if(state.currentPage==='p4')updateP4ClockDom(); },1000); updateMiniTimerVisibility(); if(state.currentPage==='p4')renderCurrentPage(); }
 function pauseTimer(){ timerState.running=false; if(timerState.intervalId)clearInterval(timerState.intervalId); timerState.intervalId=null; updateMiniTimerVisibility(); if(state.currentPage==='p4')renderCurrentPage(); }
 function resetTimer(){ pauseTimer(); timerState.isBreak=false; timerState.remainSec=timerState.totalSec; timerState.elapsedSec=0; if(state.currentPage==='p4')renderCurrentPage(); }
 function launchFocusForTask(tid){ timerState.boundTaskId=tid; setTimerMode('pomodoro'); navigate('p4'); showToast('已绑定任务'); }
 function updateP4ClockDom(){ const d=timerState.mode==='stopwatch'?formatMMSS(timerState.elapsedSec):formatMMSS(timerState.remainSec), rt=document.getElementById('p4-ring-time'), rc=document.getElementById('p4-ring-progress'), fm=document.getElementById('p4-flip-m'), fs=document.getElementById('p4-flip-s'); if(rt)rt.textContent=d; if(rc&&timerState.totalSec>0)rc.style.strokeDashoffset=(2*Math.PI*108)*(1-timerState.remainSec/timerState.totalSec); if(fm&&fs){const[m,s]=d.split(':');fm.textContent=m;fs.textContent=s;} }
 
-// ==================== 7. 页面渲染 P1 ~ P7 ====================
+// ==================== 9. 页面渲染 P1 ~ P7 ====================
 function renderCurrentPage() {
   const root = document.getElementById('page-root'); if (!root) return;
   const map = { p0:renderP0, p1:renderP1, p2:()=>state.selectedPlanId?renderP2Detail():renderP2List(), p3:renderP3, p4:renderP4, p5:renderP5, p6:renderP6, p7:renderP7 };
@@ -1222,7 +1253,7 @@ function renderP1() {
   const groups = [{key:'morning',label:'☀️ 上午时段'},{key:'afternoon',label:'🌤️ 下午时段'},{key:'evening',label:'🌙 晚间时段'},{key:'allday',label:'📌 全天弹性'}], circ = 2*Math.PI*22;
   return `
     <div class="hero-banner">
-      <div><div style="font-size:12px;opacity:0.86;margin-bottom:4px;">${TODAY} · 今日学习仪表盘</div><h2 style="font-size:20px;font-weight:800;margin-bottom:4px;">早安！今天也要稳步推进 ✨</h2><div style="font-size:12px;opacity:0.86;">今日 ${todayTasks.length} 项任务 · 目标每日 ${state.settings.dailyGoalHours}h</div></div>
+      <div><div style="font-size:12px;opacity:0.86;margin-bottom:4px;">${TODAY} · 今日学习仪表盘</div><h2 style="font-size:20px;font-weight:800;margin-bottom:4px;">早安，${esc(state.aiProfile.userNickname)}！今天也要稳步推进 ✨</h2><div style="font-size:12px;opacity:0.86;">今日 ${todayTasks.length} 项任务 · 目标每日 ${state.settings.dailyGoalHours}h</div></div>
       ${cdPlan ? `<div class="hero-countdown"><div><div style="font-size:11px;opacity:0.85;">倒计时目标</div><select onchange="state.countdownPlanId=this.value;saveState();renderCurrentPage();">${state.plans.map(p=>`<option value="${p.id}" ${p.id===cdPlan.id?'selected':''}>🎯 ${esc(p.title)}</option>`).join('')}</select></div><div style="text-align:right;border-left:1px solid rgba(255,255,255,0.25);padding-left:12px;"><div class="days-num tnum">${remainDays}</div><div style="font-size:10px;">剩余天</div></div></div>`:''}
     </div>
     <div class="grid-4">
@@ -1379,11 +1410,14 @@ function renderP7() {
   return `
     <div class="grid-2">
       <div class="card card-pad">
-        <div class="section-title" style="margin-bottom:14px;">🎨 外观与 AI 大模型接入</div>
+        <div class="section-title" style="margin-bottom:14px;">🎨 外观与专属 AI 配置</div>
         <div class="form-group"><label class="form-label">深浅主题</label><div style="display:flex;gap:8px;"><button class="btn btn-sm ${state.settings.theme==='light'?'btn-primary':'btn-secondary'}" onclick="state.settings.theme='light';applyThemeSettings();saveState();renderCurrentPage();">☀️ 浅色</button><button class="btn btn-sm ${state.settings.theme==='dark'?'btn-primary':'btn-secondary'}" onclick="state.settings.theme='dark';applyThemeSettings();saveState();renderCurrentPage();">🌙 深色</button></div></div>
         <div class="form-group"><label class="form-label">主题色</label><div style="display:flex;gap:8px;flex-wrap:wrap;">${[['学院蓝','#2563eb'],['森林绿','#059669'],['暮光紫','#7c3aed'],['活力橙','#ea580c']].map(([n,c])=>`<button onclick="state.settings.accent='${c}';applyThemeSettings();saveState();renderCurrentPage();" style="padding:5px 10px;border-radius:8px;border:2px solid ${state.settings.accent===c?c:'var(--border)'};font-size:12px;">● ${n}</button>`).join('')}</div></div>
         <div class="form-group"><label class="form-label">艾宾浩斯间隔天数</label><input class="input" value="${state.settings.ebbinghausIntervals.join(',')}" onchange="state.settings.ebbinghausIntervals=this.value.split(',').map(Number).filter(n=>n>0);saveState();showToast('已更新');"></div>
-        <button class="btn btn-primary" style="width:100%;" onclick="openLlmConfigModal()">🔑 配置 LLM API Key (${state.llmConfig.apiKey ? esc(state.llmConfig.model) : '未设置'})</button>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-secondary" style="flex:1;" onclick="openAiCustomizeModal('persona')">🎭 助手人设与格式</button>
+          <button class="btn btn-primary" style="flex:1;" onclick="openLlmConfigModal()">🔑 API Key</button>
+        </div>
       </div>
       <div class="card card-pad">
         <div class="section-title" style="margin-bottom:14px;">🔐 纯前端数据保险箱 (${kb} KB)</div>
@@ -1398,46 +1432,25 @@ function renderP7() {
   `;
 }
 
-// ==================== 8. Modals, Exports & Bootstrap ====================
+// ==================== 10. 弹窗与启动 ====================
 function openModal(html){ document.getElementById('modal-box').innerHTML=html; document.getElementById('modal-backdrop').classList.add('open'); }
 function closeModal(){ document.getElementById('modal-backdrop').classList.remove('open'); }
 function openDrawer(html){ document.getElementById('drawer-panel').innerHTML=html; document.getElementById('drawer-backdrop').classList.add('open'); }
 function closeDrawer(){ document.getElementById('drawer-backdrop').classList.remove('open'); }
 function openConfirmModal(t,m,cb){ window.__pc=cb; openModal(`<div class="modal-head"><span>${esc(t)}</span><button onclick="closeModal()">${icon('x')}</button></div><div class="modal-body"><p style="font-size:14px;">${esc(m)}</p></div><div class="modal-foot"><button class="btn btn-secondary" onclick="closeModal()">取消</button><button class="btn btn-danger" onclick="closeModal();window.__pc?.()">确认</button></div>`); }
-
 function openCommandPalette(){ openModal(`<div class="modal-head"><input id="g1-in" class="input" style="border:none" placeholder="搜索任务/计划/商品..." oninput="renderG1(this.value)"><button onclick="closeModal()">${icon('x')}</button></div><div class="modal-body" id="g1-out"></div>`); renderG1(''); setTimeout(()=>document.getElementById('g1-in')?.focus(),40); }
 function renderG1(q){ const w=document.getElementById('g1-out'); if(!w)return; const k=q.toLowerCase(); w.innerHTML=state.tasks.filter(t=>!k||t.title.toLowerCase().includes(k)).slice(0,6).map(t=>`<div class="task-item" style="cursor:pointer" onclick="closeModal();openTaskModal(null,'${t.id}')">📋 ${esc(t.title)}</div>`).join(''); }
 
 function openTaskModal(preset=null, editId=null){
   const ed = editId ? state.tasks.find(t=>t.id===editId) : null;
   const d = ed || { title:'', planId:preset?.planId||state.plans[0]?.id||'', milestoneId:preset?.milestoneId||'', date:preset?.date??TODAY, slot:'afternoon', startHour:preset?.startHour??14, estMinutes:45, priority:'medium', isEbbinghaus:false, subtasks:[] };
-  openModal(`
-    <div class="modal-head"><span>${ed?'编辑任务':'新建任务'}</span><button onclick="closeModal()">${icon('x')}</button></div>
-    <div class="modal-body">
-      <div class="form-group"><label class="form-label">任务名称 *</label><input class="input" id="f-t-title" value="${esc(d.title)}"></div>
-      <div class="form-row"><div class="form-group"><label class="form-label">所属计划</label><select class="select" id="f-t-plan">${state.plans.map(p=>`<option value="${p.id}" ${d.planId===p.id?'selected':''}>${esc(p.title)}</option>`).join('')}</select></div><div class="form-group"><label class="form-label">日期</label><input class="input" type="date" id="f-t-date" value="${d.date||''}"></div></div>
-      <div class="form-row"><div class="form-group"><label class="form-label">小时(6-23)</label><input class="input" type="number" id="f-t-hr" value="${d.startHour??14}"></div><div class="form-group"><label class="form-label">耗时(分) & 优先级</label><div style="display:flex;gap:6px;"><input class="input" type="number" id="f-t-min" value="${d.estMinutes}"><select class="select" id="f-t-pr"><option value="high" ${d.priority==='high'?'selected':''}>高</option><option value="medium" ${d.priority==='medium'?'selected':''}>中</option><option value="low" ${d.priority==='low'?'selected':''}>低</option></select></div></div></div>
-      ${!ed?`<label style="display:flex;align-items:center;gap:8px;font-size:12px;margin-bottom:10px;"><input type="checkbox" id="f-t-eb"> 🔄 开启艾宾浩斯遗忘曲线复习</label>`:''}
-    </div>
-    <div class="modal-foot">${ed?`<button class="btn btn-danger" style="margin-right:auto" onclick="state.tasks=state.tasks.filter(x=>x.id!=='${ed.id}');saveState();closeModal();renderCurrentPage();">删除</button>`:''}<button class="btn btn-secondary" onclick="closeModal()">取消</button><button class="btn btn-primary" onclick="saveTask('${editId||''}')">保存</button></div>
-  `);
+  openModal(`<div class="modal-head"><span>${ed?'编辑任务':'新建任务'}</span><button onclick="closeModal()">${icon('x')}</button></div><div class="modal-body"><div class="form-group"><label class="form-label">任务名称 *</label><input class="input" id="f-t-title" value="${esc(d.title)}"></div><div class="form-row"><div class="form-group"><label class="form-label">所属计划</label><select class="select" id="f-t-plan">${state.plans.map(p=>`<option value="${p.id}" ${d.planId===p.id?'selected':''}>${esc(p.title)}</option>`).join('')}</select></div><div class="form-group"><label class="form-label">日期</label><input class="input" type="date" id="f-t-date" value="${d.date||''}"></div></div><div class="form-row"><div class="form-group"><label class="form-label">小时(6-23)</label><input class="input" type="number" id="f-t-hr" value="${d.startHour??14}"></div><div class="form-group"><label class="form-label">耗时(分) & 优先级</label><div style="display:flex;gap:6px;"><input class="input" type="number" id="f-t-min" value="${d.estMinutes}"><select class="select" id="f-t-pr"><option value="high" ${d.priority==='high'?'selected':''}>高</option><option value="medium" ${d.priority==='medium'?'selected':''}>中</option><option value="low" ${d.priority==='low'?'selected':''}>低</option></select></div></div></div>${!ed?`<label style="display:flex;align-items:center;gap:8px;font-size:12px;margin-bottom:10px;"><input type="checkbox" id="f-t-eb"> 🔄 开启艾宾浩斯遗忘曲线复习</label>`:''}</div><div class="modal-foot">${ed?`<button class="btn btn-danger" style="margin-right:auto" onclick="state.tasks=state.tasks.filter(x=>x.id!=='${ed.id}');saveState();closeModal();renderCurrentPage();">删除</button>`:''}<button class="btn btn-secondary" onclick="closeModal()">取消</button><button class="btn btn-primary" onclick="saveTask('${editId||''}')">保存</button></div>`);
 }
-function saveTask(eid){
-  const title=document.getElementById('f-t-title').value.trim(); if(!title)return;
-  const planId=document.getElementById('f-t-plan').value, date=document.getElementById('f-t-date').value, hr=Number(document.getElementById('f-t-hr').value), mins=Number(document.getElementById('f-t-min').value)||30, pr=document.getElementById('f-t-pr').value, eb=document.getElementById('f-t-eb')?.checked;
-  const slot=hr<12?'morning':(hr<18?'afternoon':'evening');
-  if(eid){ Object.assign(state.tasks.find(x=>x.id===eid),{title,planId,date,startHour:date?hr:null,slot,estMinutes:mins,priority:pr}); }
-  else {
-    state.tasks.unshift({id:'t_'+Date.now(),planId,milestoneId:'',title,date,slot,startHour:date?hr:null,durationHours:1,estMinutes:mins,actualMinutes:0,priority:pr,done:false,kanban:'todo',isEbbinghaus:!!eb,subtasks:[]});
-    if(eb&&date)state.settings.ebbinghausIntervals.forEach((day,i)=>state.tasks.push({id:`t_eb_${Date.now()}_${i}`,planId,milestoneId:'',title:`${title}（艾宾浩斯第${i+1}次）`,date:addDays(date,day),slot,startHour:hr,durationHours:1,estMinutes:20,actualMinutes:0,priority:pr,done:false,kanban:'review',isEbbinghaus:true,ebbinghausDay:day,subtasks:[]}));
-  }
-  saveState(); closeModal(); renderCurrentPage(); showToast('任务已保存');
-}
+function saveTask(eid){ const title=document.getElementById('f-t-title').value.trim(); if(!title)return; const planId=document.getElementById('f-t-plan').value, date=document.getElementById('f-t-date').value, hr=Number(document.getElementById('f-t-hr').value), mins=Number(document.getElementById('f-t-min').value)||30, pr=document.getElementById('f-t-pr').value, eb=document.getElementById('f-t-eb')?.checked, slot=hr<12?'morning':(hr<18?'afternoon':'evening'); if(eid)Object.assign(state.tasks.find(x=>x.id===eid),{title,planId,date,startHour:date?hr:null,slot,estMinutes:mins,priority:pr}); else{ state.tasks.unshift({id:'t_'+Date.now(),planId,milestoneId:'',title,date,slot,startHour:date?hr:null,durationHours:1,estMinutes:mins,actualMinutes:0,priority:pr,done:false,kanban:'todo',isEbbinghaus:!!eb,subtasks:[]}); if(eb&&date)state.settings.ebbinghausIntervals.forEach((day,i)=>state.tasks.push({id:`t_eb_${Date.now()}_${i}`,planId,milestoneId:'',title:`${title}（艾宾浩斯第${i+1}次）`,date:addDays(date,day),slot,startHour:hr,durationHours:1,estMinutes:20,actualMinutes:0,priority:pr,done:false,kanban:'review',isEbbinghaus:true,ebbinghausDay:day,subtasks:[]})); } saveState(); closeModal(); renderCurrentPage(); showToast('任务已保存'); }
 
 function openPlanModal(eid=null){ const ed=eid?state.plans.find(p=>p.id===eid):null; const p=ed||{title:'',category:'编程开发',color:'#2563eb',startDate:TODAY,endDate:addDays(TODAY,30)}; openModal(`<div class="modal-head"><span>${ed?'编辑计划':'新建计划'}</span><button onclick="closeModal()">${icon('x')}</button></div><div class="modal-body"><div class="form-group"><label class="form-label">计划名称 *</label><input class="input" id="f-p-t" value="${esc(p.title)}"></div><div class="form-row"><div class="form-group"><label class="form-label">分类</label><input class="input" id="f-p-c" value="${esc(p.category)}"></div><div class="form-group"><label class="form-label">截止日</label><input class="input" type="date" id="f-p-e" value="${p.endDate}"></div></div></div><div class="modal-foot"><button class="btn btn-secondary" onclick="closeModal()">取消</button><button class="btn btn-primary" onclick="savePlan('${eid||''}')">保存</button></div>`); }
 function savePlan(eid){ const t=document.getElementById('f-p-t').value.trim(), c=document.getElementById('f-p-c').value, e=document.getElementById('f-p-e').value; if(!t)return; if(eid)Object.assign(state.plans.find(x=>x.id===eid),{title:t,category:c,endDate:e}); else{const id='p_'+Date.now();state.plans.unshift({id,title:t,category:c,color:'#2563eb',cover:IMG.uiPlan,startDate:TODAY,endDate:e,status:'active',rewardItemId:''});state.milestones.push({id:'ms_'+Date.now(),planId:id,title:'第一阶段',startDate:TODAY,endDate:e});state.selectedPlanId=id;} saveState();closeModal();renderCurrentPage(); }
 function openMilestoneModal(pid){ openModal(`<div class="modal-head"><span>添加阶段</span><button onclick="closeModal()">${icon('x')}</button></div><div class="modal-body"><input class="input" id="f-m-t" placeholder="阶段名称"></div><div class="modal-foot"><button class="btn btn-primary" onclick="const t=document.getElementById('f-m-t').value.trim();if(t){state.milestones.push({id:'ms_'+Date.now(),planId:'${pid}',title:t,startDate:TODAY,endDate:addDays(TODAY,14)});saveState();closeModal();renderCurrentPage();}">添加</button></div>`); }
-
 function openFocusCompleteModal(mins){ openModal(`<div class="modal-head"><span>🎉 完成专注 +${mins}m</span><button onclick="closeModal()">${icon('x')}</button></div><div class="modal-body"><textarea class="textarea" rows="3" id="f-fn" placeholder="记录本轮复盘笔记..."></textarea></div><div class="modal-foot"><button class="btn btn-primary" onclick="commitFocus(${mins},false,'')">保存记录</button></div>`); }
 function openInterruptModal(mins){ openModal(`<div class="modal-head"><span>⏹ 提前结束 (${mins}m)</span><button onclick="closeModal()">${icon('x')}</button></div><div class="modal-body"><select class="select" id="f-ir"><option value="手机/消息干扰">📱 手机干扰</option><option value="精力不足犯困">😪 犯困</option><option value="提前完成">✅ 提前完成</option></select></div><div class="modal-foot"><button class="btn btn-primary" onclick="commitFocus(${mins},true,document.getElementById('f-ir').value)">记录</button></div>`); }
 function commitFocus(mins,int,rsn){ const n=document.getElementById('f-fn')?.value||'', t=state.tasks.find(x=>x.id===timerState.boundTaskId); if(t)t.actualMinutes=(t.actualMinutes||0)+mins; state.focusSessions.push({id:'fs_'+Date.now(),taskId:t?.id||'',planId:t?.planId||'',date:TODAY,hour:new Date().getHours(),minutes:mins,mode:timerState.mode,interrupted:int,reason:rsn,note:n}); saveState();closeModal();resetTimer();showToast(`+${mins}m 专注已记录`); }
@@ -1446,7 +1459,6 @@ function openProductDrawer(id){ const it=state.storeItems.find(x=>x.id===id); if
 function applyTpl(id){ const it=state.storeItems.find(x=>x.id===id), tpl=it.templateData, pid='p_tpl_'+Date.now(); state.plans.unshift({id:pid,title:it.title,category:tpl.planCategory,color:tpl.color,cover:it.images[0],startDate:TODAY,endDate:addDays(TODAY,60),status:'active',rewardItemId:''}); tpl.milestones.forEach((m,i)=>{const mid=`ms_${Date.now()}_${i}`;state.milestones.push({id:mid,planId:pid,title:m.title,startDate:addDays(TODAY,m.offsetStart),endDate:addDays(TODAY,m.offsetEnd)});m.tasks.forEach((tk,j)=>state.tasks.push({id:`t_${Date.now()}_${i}_${j}`,planId:pid,milestoneId:mid,title:tk,date:addDays(TODAY,m.offsetStart+j*2),slot:'afternoon',startHour:14,durationHours:1,estMinutes:60,actualMinutes:0,priority:'medium',done:false,kanban:'todo',isEbbinghaus:false,subtasks:[]}));}); saveState();closeDrawer();navigate('p2',{planId:pid});showToast('模板已一键应用'); }
 function openWishlistDrawer(){ openDrawer(`<div class="modal-head"><span>🎁 愿望单 (${state.wishlist.length})</span><button onclick="closeDrawer()">${icon('x')}</button></div><div class="modal-body">${state.wishlist.map(w=>{const it=state.storeItems.find(i=>i.id===w.itemId),pl=state.plans.find(p=>p.id===w.planId);return it?`<div class="card card-pad" style="margin-bottom:10px;display:flex;gap:10px;align-items:center;">${renderImg(it.images[0],it.title,'','width:60px;height:46px;border-radius:8px;object-fit:cover;')}<div><b>${esc(it.title)}</b><div style="font-size:11px;color:var(--text-muted)">绑定：${pl?esc(pl.title):'无'} · ${w.unlocked?'🎉已解锁':'🔒进行中'}</div></div></div>`:'';}).join('')}</div>`); }
 function openCustomItemModal(){ openModal(`<div class="modal-head"><span>+ 上传好物/资料</span><button onclick="closeModal()">${icon('x')}</button></div><div class="modal-body"><div class="form-group"><label class="form-label">名称 *</label><input class="input" id="f-ci-t"></div><div class="form-group"><label class="form-label">图片 URL</label><input class="input" id="f-ci-u" placeholder="https://..."></div></div><div class="modal-foot"><button class="btn btn-primary" onclick="const t=document.getElementById('f-ci-t').value.trim(),u=document.getElementById('f-ci-u').value.trim();if(t){state.storeItems.unshift({id:'i_'+Date.now(),type:'goods',category:'学习好物',title:t,priceText:'自定义',badge:'✨新增',rating:'5.0',images:[u||{url:'',fb:IMG.ebook.fb}],desc:'用户自定义添加'});saveState();closeModal();renderCurrentPage();}">添加</button></div>`); }
-
 function openWeeklyPosterModal(){ openModal(`<div class="modal-head"><span>🖼️ 学习周报</span><button onclick="closeModal()">${icon('x')}</button></div><div class="modal-body" style="display:flex;justify-content:center;"><canvas id="poster-cvs" width="480" height="680" style="width:100%;max-width:320px;border-radius:12px;"></canvas></div><div class="modal-foot"><button class="btn btn-primary" onclick="const a=document.createElement('a');a.download='studyflow-report.png';a.href=document.getElementById('poster-cvs').toDataURL();a.click();">⬇️ 下载 PNG</button></div>`); setTimeout(()=>{const c=document.getElementById('poster-cvs')?.getContext('2d');if(!c)return;c.fillStyle='#0f172a';c.fillRect(0,0,480,680);c.fillStyle='#93c5fd';c.font='bold 16px sans-serif';c.fillText('STUDYFLOW REPORT',34,56);c.fillStyle='#fff';c.font='bold 30px sans-serif';c.fillText('本周学习成长周报',34,98);const tm=state.focusSessions.reduce((a,b)=>a+b.minutes,0);c.font='bold 24px sans-serif';c.fillText(`累计专注：${(tm/60).toFixed(1)} 小时`,34,170);c.fillText(`完成任务：${state.tasks.filter(t=>t.done).length} 项`,34,220);},30); }
 
 function exportJsonBackup(){ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:'application/json'}));a.download=`studyflow-${TODAY}.json`;a.click(); }
