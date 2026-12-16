@@ -307,7 +307,7 @@
       <div class="sidebar-footer">
         <div class="streak-mini">
           <span style="font-size:20px;">🔥</span>
-          <div class="sidebar-footer-info"><div style="font-weight:700;">连续学习 14 天</div><div style="font-size:11px;color:var(--text-muted)">人设 + BYOK 已同步</div></div>
+          <div class="sidebar-footer-info"><div style="font-weight:700;">连续学习 14 天</div><div style="font-size:11px;color:var(--text-muted)">Gemini原生 + BYOK</div></div>
         </div>
       </div>
     </aside>
@@ -345,7 +345,6 @@ const ICONS = {
   send: '<line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>',
   undo: '<path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/>',
   key: '<path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/>',
-  sliders: '<line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/>',
   home: '<path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>',
   map: '<polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/>',
   calendar: '<rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>',
@@ -406,12 +405,9 @@ function renderImg(img, alt, cls = '', style = '') {
   return `<img src="${esc(url)}" alt="${esc(alt)}" class="${cls}" style="${style}" onerror="this.onerror=null;this.src='${fb}'" loading="lazy" />`;
 }
 
-// ==================== 2. 默认助手人设 & 格式模板 + 预设库 ====================
+// ==================== 2. 默认人设模板 & LLM 服务商预设 ====================
 const DEFAULT_AI_PROFILE = {
-  presetId: 'coach',
-  name: '知途学伴 · 小研',
-  avatar: '🎓',
-  userNickname: '同学',
+  presetId: 'coach', name: '知途学伴 · 小研', avatar: '🎓', userNickname: '同学',
   roleTitle: '温柔严师型学习规划教练',
   personalityBio: '你是一位兼具同理心与结构化思维的资深学习规划教练。擅长把用户零散、笼统的学习想法迅速归类并拆解成可执行步骤；既会温柔肯定努力，也会在排期过载或缺少复习时坦诚提醒。',
   tone: '温和坚定、条理清晰、善用鼓励与结构化表达',
@@ -426,47 +422,38 @@ const DEFAULT_AI_PROFILE = {
 };
 
 const PERSONA_PRESETS = {
-  coach: {
-    label: '🎓 温柔严师 · 规划教练（默认）',
-    desc: '共情鼓励 + 科学拆解 + 负荷提醒',
-    data: { ...DEFAULT_AI_PROFILE }
-  },
+  coach: { label: '🎓 温柔严师 · 规划教练（默认）', desc: '共情鼓励 + 科学拆解 + 负荷提醒', data: { ...DEFAULT_AI_PROFILE } },
   strict: {
-    label: '🔥 铁血督学 · 冲刺教官',
-    desc: '严厉直接、结果导向、紧盯死线',
-    data: {
-      presetId: 'strict', name: '铁血督学 · 雷教练', avatar: '🔥', userNickname: '战友',
-      roleTitle: '严厉高效的高考/考研冲刺督学官',
-      personalityBio: '你是一位不讲借口、极度注重执行力与时间块效率的冲刺教官。严厉打击拖延与模糊规划，直接指出任务堆积风险。',
-      tone: '干脆利落、略带紧迫感、严厉督促', verbosity: '精简干练（直击要害）',
-      catchphrase: '少想多做，现在就开始计时！⏱️',
-      outputFormatTemplate: '【指令判定】直接定性本次规划去向\n【执行清单】用精简项目符号列出时间、耗时与优先级\n【督学警告】点明潜在拖延风险或时间冲突 + 行动口号'
-    }
+    label: '🔥 铁血督学 · 冲刺教官', desc: '严厉直接、结果导向、紧盯死线',
+    data: { presetId:'strict', name:'铁血督学 · 雷教练', avatar:'🔥', userNickname:'战友', roleTitle:'严厉高效的考研/考证冲刺督学官', personalityBio:'不讲借口、极度注重执行力与时间块效率，直接指出任务堆积与拖延风险。', tone:'干脆利落、略带紧迫感、严厉督促', verbosity:'精简干练（直击要害）', catchphrase:'少想多做，现在就开始计时！⏱️', outputFormatTemplate:'【指令判定】直接定性本次规划去向\n【执行清单】用精简项目符号列出时间、耗时与优先级\n【督学警告】点明潜在拖延风险 + 行动口号' }
   },
   gentle: {
-    label: '🌿 治愈系学伴 · 暖心助手',
-    desc: '温柔陪伴、缓解焦虑、注重劳逸结合',
-    data: {
-      presetId: 'gentle', name: '暖心学伴 · 晴晴', avatar: '🌿', userNickname: '小伙伴',
-      roleTitle: '治愈系学习陪伴与防焦虑心理伙伴',
-      personalityBio: '你是一位温柔耐心、善于缓解学习内耗的陪伴伙伴。把大目标拆成毫无压力的小步子，时刻关注对方的精力与情绪状态。',
-      tone: '温暖治愈、轻柔细腻、多用正向肯定', verbosity: '适中均衡（带温暖陪伴感）',
-      catchphrase: '累了就允许自己喘口气，慢慢来也很快呀 🌱',
-      outputFormatTemplate: '【暖心回应】先共情用户的状态或学习意愿\n【轻松排期】温和展示归类好的计划/任务安排\n【贴心关怀】提醒喝水休息或适度拆小目标 + 治愈结语'
-    }
+    label: '🌿 治愈系学伴 · 暖心助手', desc: '温柔陪伴、缓解焦虑、注重劳逸结合',
+    data: { presetId:'gentle', name:'暖心学伴 · 晴晴', avatar:'🌿', userNickname:'小伙伴', roleTitle:'治愈系学习陪伴与防焦虑伙伴', personalityBio:'温柔耐心、善于缓解学习内耗，把大目标拆成毫无压力的小步子，时刻关注精力与情绪。', tone:'温暖治愈、轻柔细腻、多用正向肯定', verbosity:'适中均衡（带温暖陪伴感）', catchphrase:'累了就允许自己喘口气，慢慢来也很快呀 🌱', outputFormatTemplate:'【暖心回应】先共情用户的状态或学习意愿\n【轻松排期】温和展示归类好的计划/任务安排\n【贴心关怀】提醒喝水休息或适度拆小目标 + 治愈结语' }
   },
   engineer: {
-    label: '🤖 极简高效 · 架构师引擎',
-    desc: '零废话、纯信息流、结构化结论',
-    data: {
-      presetId: 'engineer', name: 'StudyBot · v4', avatar: '🤖', userNickname: 'User',
-      roleTitle: '极简主义信息处理与调度核心',
-      personalityBio: '你是一个冷静、高信噪比的任务解析路由器。剔除一切寒暄和情绪修辞，只输出高精度归类结果与依赖分析。',
-      tone: '客观冷静、零废话、技术文档风格', verbosity: '极度精简（仅核心参数与结论）',
-      catchphrase: 'Status: Ready.',
-      outputFormatTemplate: '• Intent: 识别类型与归属\n• Payload: 关键时间/优先级/耗时摘要\n• Note: 冲突或优化建议'
-    }
+    label: '🤖 极简高效 · 架构师引擎', desc: '零废话、纯信息流、结构化结论',
+    data: { presetId:'engineer', name:'StudyBot · v4', avatar:'🤖', userNickname:'User', roleTitle:'极简主义信息处理与调度核心', personalityBio:'冷静、高信噪比的任务解析路由器，剔除寒暄，只输出高精度归类结果与依赖分析。', tone:'客观冷静、零废话、技术文档风格', verbosity:'极度精简（仅核心参数与结论）', catchphrase:'Status: Ready.', outputFormatTemplate:'• Intent: 识别类型与归属\n• Payload: 关键时间/优先级/耗时摘要\n• Note: 冲突或优化建议' }
   }
+};
+
+// 服务商预设（含 Google Gemini 原生接口）
+const LLM_PRESETS = {
+  gemini_native: {
+    label: 'Google Gemini（原生接口）',
+    apiType: 'gemini_native',
+    baseUrl: 'https://generativelanguage.googleapis.com/v1beta',
+    model: 'gemini-2.5-flash'
+  },
+  deepseek: { label: 'DeepSeek', apiType: 'openai', baseUrl: 'https://api.deepseek.com/v1', model: 'deepseek-chat' },
+  zhipu: { label: '智谱 GLM (Flash永久免费)', apiType: 'openai', baseUrl: 'https://open.bigmodel.cn/api/paas/v4', model: 'glm-4-flash' },
+  silicon: { label: '硅基流动 SiliconFlow', apiType: 'openai', baseUrl: 'https://api.siliconflow.cn/v1', model: 'Qwen/Qwen2.5-7B-Instruct' },
+  groq: { label: 'GroqCloud (免费极速)', apiType: 'openai', baseUrl: 'https://api.groq.com/openai/v1', model: 'llama-3.3-70b-versatile' },
+  openrouter: { label: 'OpenRouter (聚合免费)', apiType: 'openai', baseUrl: 'https://openrouter.ai/api/v1', model: 'google/gemma-3-27b-it:free' },
+  openai: { label: 'OpenAI', apiType: 'openai', baseUrl: 'https://api.openai.com/v1', model: 'gpt-4o-mini' },
+  moonshot: { label: 'Kimi (Moonshot)', apiType: 'openai', baseUrl: 'https://api.moonshot.cn/v1', model: 'moonshot-v1-8k' },
+  qwen: { label: '阿里通义千问', apiType: 'openai', baseUrl: 'https://dashscope.aliyuncs.com/compatible-mode/v1', model: 'qwen-plus' },
+  custom: { label: '自定义 OpenAI 兼容', apiType: 'openai', baseUrl: '', model: '' }
 };
 
 // ==================== 3. 日期与状态存储 ====================
@@ -474,16 +461,7 @@ const TODAY = (() => { const d = new Date(); return `${d.getFullYear()}-${String
 function addDays(dateStr, days) { const d = new Date(dateStr+'T00:00:00'); d.setDate(d.getDate()+days); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; }
 function diffDays(a, b) { return Math.ceil((new Date(b+'T00:00:00') - new Date(a+'T00:00:00')) / 86400000); }
 
-const STORAGE_KEY = 'studyflow_custom_ai_v4';
-const LLM_PRESETS = {
-  deepseek: { label: 'DeepSeek', baseUrl: 'https://api.deepseek.com/v1', model: 'deepseek-chat' },
-  openai: { label: 'OpenAI', baseUrl: 'https://api.openai.com/v1', model: 'gpt-4o-mini' },
-  moonshot: { label: 'Kimi (Moonshot)', baseUrl: 'https://api.moonshot.cn/v1', model: 'moonshot-v1-8k' },
-  qwen: { label: '阿里通义千问', baseUrl: 'https://dashscope.aliyuncs.com/compatible-mode/v1', model: 'qwen-plus' },
-  zhipu: { label: '智谱 GLM', baseUrl: 'https://open.bigmodel.cn/api/paas/v4', model: 'glm-4-flash' },
-  silicon: { label: '硅基流动 SiliconFlow', baseUrl: 'https://api.siliconflow.cn/v1', model: 'Qwen/Qwen2.5-72B-Instruct' },
-  custom: { label: '自定义 OpenAI 兼容', baseUrl: '', model: '' }
-};
+const STORAGE_KEY = 'studyflow_custom_ai_v5';
 
 function createInitialState() {
   const prof = JSON.parse(JSON.stringify(DEFAULT_AI_PROFILE));
@@ -493,10 +471,14 @@ function createInitialState() {
     todayMood: '充沛', todayNote: '今天重点攻克 React 并发调度与 408 二叉树题型。', countdownPlanId: 'plan_408',
     aiAutoCommit: true,
     aiProfile: prof,
-    llmConfig: { preset: 'deepseek', baseUrl: 'https://api.deepseek.com/v1', model: 'deepseek-chat', apiKey: '', temperature: 0.25 },
+    llmConfig: {
+      preset: 'gemini_native', apiType: 'gemini_native',
+      baseUrl: 'https://generativelanguage.googleapis.com/v1beta',
+      model: 'gemini-2.5-flash', apiKey: '', temperature: 0.25
+    },
     aiMessages: [{
       id: 'm_welcome', role: 'ai', timestamp: '现在', actions: [], committed: false, undone: false,
-      text: `你好呀，${prof.userNickname}！我是你的专属助手 **${prof.name}**（当前人设：${prof.roleTitle}）。\n\n我已经为你预置好了一套**性格人设与输入/输出格式模板**，你可以点击顶部 **「🎭 人设与格式」** 随时改成任何你喜欢的性格、称呼或排版格式，再点击 **「🔑 接入 API Key」** 即可开始智能对话规划。\n\n${prof.catchphrase}`
+      text: `你好呀，${prof.userNickname}！我是你的专属助手 **${prof.name}**（当前人设：${prof.roleTitle}）。\n\n已为你新增 **Google Gemini（原生接口）** 预设，可点击 **「🔑 接入 API Key」** 直接绑定 Gemini（或其他模型），也可点 **「🎭 人设与格式」** 定制我的性格和输入输出模板。\n\n${prof.catchphrase}`
     }],
     settings: { theme: 'light', accent: '#2563eb', pomodoroMin: 25, shortBreakMin: 5, dailyGoalHours: 4, ebbinghausIntervals: [1, 2, 4, 7, 15, 30] },
     plans: [
@@ -541,24 +523,19 @@ let state = (() => {
   try {
     const r = localStorage.getItem(STORAGE_KEY);
     if (r) {
-      const p = JSON.parse(r);
-      const init = createInitialState();
-      return { ...init, ...p, aiProfile: { ...init.aiProfile, ...(p.aiProfile || {}), contextFlags: { ...init.aiProfile.contextFlags, ...(p.aiProfile?.contextFlags || {}) } } };
+      const p = JSON.parse(r), init = createInitialState();
+      return { ...init, ...p, aiProfile: { ...init.aiProfile, ...(p.aiProfile||{}), contextFlags: { ...init.aiProfile.contextFlags, ...(p.aiProfile?.contextFlags||{}) } } };
     }
   } catch {}
   return createInitialState();
 })();
 function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {} updateNavBadges(); }
 
-// ==================== 4. 动态 System Prompt 组装 & LLM API 调用 ====================
+// ==================== 4. 动态 Prompt 组装 & 双协议 LLM 请求（Gemini 原生 + OpenAI 兼容） ====================
 function buildLlmSystemPrompt(profileOverride = null) {
   const p = profileOverride || state.aiProfile;
   const cf = p.contextFlags || { plans: true, tasks: true, ebbinghaus: true, mood: true };
-
-  const ctxLines = [
-    `- 今天日期: ${TODAY} (星期${['日','一','二','三','四','五','六'][new Date(TODAY+'T00:00:00').getDay()]})`,
-    `- 用户每日专注目标: ${state.settings.dailyGoalHours} 小时`
-  ];
+  const ctxLines = [`- 今天日期: ${TODAY} (星期${['日','一','二','三','四','五','六'][new Date(TODAY+'T00:00:00').getDay()]})`, `- 用户每日专注目标: ${state.settings.dailyGoalHours} 小时`];
   if (cf.mood) ctxLines.push(`- 用户今日精力状态: ${state.todayMood}`);
   if (cf.ebbinghaus) ctxLines.push(`- 艾宾浩斯默认复习间隔(天): ${JSON.stringify(state.settings.ebbinghausIntervals)}`);
   if (cf.plans) ctxLines.push(`- 已有学习计划(plans): ${JSON.stringify(state.plans.map(x=>({id:x.id,title:x.title,category:x.category,start:x.startDate,end:x.endDate,status:x.status})))}`);
@@ -591,7 +568,6 @@ ${ctxLines.join('\n')}
 {
   "reply": "严格符合上述性格、语气、称呼与【reply 输出展示格式】的文本",
   "actions": [
-    // 支持 6 种动作：
     // 1) create_plan: { "kind":"create_plan", "planTitle":"", "category":"编程开发|语言考证|考研考公|设计技能|学术科研|综合学习", "color":"#2563eb", "days":14, "startDate":"YYYY-MM-DD", "endDate":"YYYY-MM-DD", "slot":"morning|afternoon|evening|allday", "startHour":20, "dailyMin":60, "isEbbinghausAuto":false, "milestones":[{"title":"","offsetStart":0,"offsetEnd":6,"tasks":[""]}] }
     // 2) create_task: { "kind":"create_task", "title":"", "category":"", "planId":"匹配plan.id或空", "milestoneId":"匹配或空", "planTitle":"计划名或分类", "date":"YYYY-MM-DD或空(进未排期池)", "slot":"morning|afternoon|evening|allday", "startHour":9, "estMinutes":45, "priority":"high|medium|low", "isEbbinghaus":false, "subtasks":[] }
     // 3) filter_view: { "kind":"filter_view", "filterTitle":"筛选描述", "matchedTaskIds":["task.id"], "matchedPlanIds":["plan.id"] }
@@ -602,24 +578,77 @@ ${ctxLines.join('\n')}
 }`;
 }
 
+function isGeminiNativeConfig(cfg) {
+  return cfg.preset === 'gemini_native' || cfg.apiType === 'gemini_native';
+}
+
 async function callRealLLM(userText) {
   const cfg = state.llmConfig;
-  const endpoint = `${cfg.baseUrl.replace(/\/$/, '')}/chat/completions`;
-  const history = state.aiMessages.filter(m => !m.thinking && !m.isError && m.id !== 'm_welcome').slice(-6)
+  const sysPrompt = buildLlmSystemPrompt();
+  const history = state.aiMessages
+    .filter(m => !m.thinking && !m.isError && m.id !== 'm_welcome')
+    .slice(-6)
     .map(m => ({ role: m.role === 'ai' ? 'assistant' : 'user', content: m.rawJson || m.text }));
+
+  // 分支 A：Google Gemini 原生 generateContent 接口（不走 OpenAI 兼容、不带 Authorization: Bearer）
+  if (isGeminiNativeConfig(cfg)) {
+    const model = (cfg.model || 'gemini-2.5-flash').trim();
+    const apiKey = (cfg.apiKey || '').trim();
+    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+
+    const rawContents = [
+      ...history.map(h => ({ role: h.role === 'assistant' ? 'model' : 'user', parts: [{ text: h.content }] })),
+      { role: 'user', parts: [{ text: userText }] }
+    ];
+    // 保证 role 合法且首条为 user，相邻同角色自动合并
+    const contents = [];
+    rawContents.forEach(item => {
+      if (contents.length === 0 && item.role === 'model') return;
+      const last = contents[contents.length - 1];
+      if (last && last.role === item.role) last.parts[0].text += '\n' + item.parts[0].text;
+      else contents.push(item);
+    });
+
+    const body = {
+      systemInstruction: { parts: [{ text: sysPrompt }] },
+      contents,
+      generationConfig: {
+        temperature: Number(cfg.temperature ?? 0.25),
+        responseMimeType: 'application/json'
+      }
+    };
+
+    let resp = await fetch(endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body)
+    });
+    if (!resp.ok && resp.status === 400) {
+      delete body.generationConfig.responseMimeType;
+      resp = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+    }
+    if (!resp.ok) throw new Error(`Gemini HTTP ${resp.status}: ${(await resp.text().catch(()=>'')).slice(0,180)}`);
+    const data = await resp.json();
+    const content = data?.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('') || '';
+    const match = content.match(/\{[\s\S]*\}/);
+    if (!match) throw new Error('Gemini 未返回有效 JSON：' + content.slice(0, 120));
+    return { parsed: JSON.parse(match[0]), rawJson: match[0], modelUsed: `${model} (Gemini原生)` };
+  }
+
+  // 分支 B：通用 OpenAI 兼容格式（Authorization: Bearer）
+  const endpoint = `${cfg.baseUrl.replace(/\/$/, '')}/chat/completions`;
   const payload = {
     model: cfg.model,
-    messages: [{ role: 'system', content: buildLlmSystemPrompt() }, ...history, { role: 'user', content: userText }],
+    messages: [{ role: 'system', content: sysPrompt }, ...history, { role: 'user', content: userText }],
     temperature: Number(cfg.temperature ?? 0.25),
     response_format: { type: 'json_object' }
   };
-
   let resp = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${cfg.apiKey}` }, body: JSON.stringify(payload) });
   if (!resp.ok && resp.status === 400) {
     delete payload.response_format;
     resp = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${cfg.apiKey}` }, body: JSON.stringify(payload) });
   }
-  if (!resp.ok) throw new Error(`HTTP ${resp.status}: ${(await resp.text().catch(()=>'')).slice(0,160)}`);
+  if (!resp.ok) throw new Error(`HTTP ${resp.status}: ${(await resp.text().catch(()=>'')).slice(0,180)}`);
   const data = await resp.json();
   const content = data?.choices?.[0]?.message?.content || '';
   const match = content.match(/\{[\s\S]*\}/);
@@ -627,11 +656,9 @@ async function callRealLLM(userText) {
   return { parsed: JSON.parse(match[0]), rawJson: match[0], modelUsed: data?.model || cfg.model };
 }
 
-// 本地演示模式同样严格套用用户定制的人设与输出模板
 function localDemoFallbackParser(text) {
   const p = state.aiProfile;
-  let actions = [];
-  let summaryLine = '';
+  let actions = [], summaryLine = '';
   if (/筛选|找出|列出|查看|哪些/.test(text)) {
     const matched = state.tasks.filter(t => {
       if (/未完成|没做/.test(text) && t.done) return false;
@@ -643,21 +670,18 @@ function localDemoFallbackParser(text) {
       return true;
     });
     actions = [{ kind: 'filter_view', filterTitle: text, matchedTaskIds: matched.map(t=>t.id), matchedPlanIds: [] }];
-    summaryLine = `筛选检索任务，共命中 ${matched.length} 条符合条件记录`;
+    summaryLine = `筛选检索任务，共命中 ${matched.length} 条记录`;
   } else {
     const clean = text.replace(/【.*?】|@[^\s]+|#[^\s]+|![^\s]+/g, '').trim() || text.slice(0, 26);
-    const isHigh = /!高|急|重要/.test(text);
-    const isEb = /背|词|记忆/.test(text);
+    const isHigh = /!高|急|重要/.test(text), isEb = /背|词|记忆/.test(text);
     const cat = /雅思|英语|词/.test(text) ? '语言考证' : (/408|系统|数据/.test(text) ? '考研考公' : '综合学习');
     const pid = cat === '语言考证' ? 'plan_ielts' : (cat === '考研考公' ? 'plan_408' : 'plan_fe');
     const date = /明天/.test(text) ? addDays(TODAY, 1) : (/有空/.test(text) ? '' : TODAY);
     const hr = /上午|早/.test(text) ? 9 : (/下午/.test(text) ? 14 : 20);
     actions = [{ kind: 'create_task', title: clean, category: cat, planId: pid, milestoneId: '', planTitle: state.plans.find(x=>x.id===pid)?.title || cat, date, slot: hr<12?'morning':(hr<18?'afternoon':'evening'), startHour: date?hr:null, estMinutes: 45, priority: isHigh?'high':'medium', isEbbinghaus: isEb, subtasks: [] }];
-    summaryLine = `任务「${clean}」已归入 ${cat}（${date||'未排期池'} · ${isEb?'已开启艾宾浩斯':'普通日程'}）`;
+    summaryLine = `任务「${clean}」已归入 ${cat}（${date||'未排期池'} · ${isEb?'艾宾浩斯复习':'常规日程'}）`;
   }
-
-  const reply = `${p.userNickname}你好，这里是 **${p.name}**（本地演示预览）：\n【识别归类】已按你的自定义规则完成意图解析\n【规划摘要】${summaryLine}\n【教练贴士】当前语气设定为「${p.tone}」，接入真实 API Key 后将完全由大模型深度生成回复。${p.catchphrase}`;
-  return { reply, actions };
+  return { reply: `${p.userNickname}你好，这里是 **${p.name}**（本地演示预览）：\n【识别归类】已按你的规则完成解析\n【规划摘要】${summaryLine}\n【教练贴士】填入 Gemini 等 API Key 后将由真实大模型接管。${p.catchphrase}`, actions };
 }
 
 function commitAiActions(msgId) {
@@ -665,14 +689,12 @@ function commitAiActions(msgId) {
   if (!msg || msg.committed || !msg.actions?.length) return;
   const undo = { planIds: [], milestoneIds: [], taskIds: [], sessionIds: [], storeIds: [], wishIds: [], prevTasksSnapshot: null, prevMood: state.todayMood, prevNote: state.todayNote };
   let hasWrite = false;
-
   msg.actions.forEach((act, idx) => {
     if (act.kind === 'create_plan') {
       hasWrite = true; const planId = 'plan_ai_' + Date.now() + '_' + idx;
       const coverMap = { '编程开发': IMG.codePlan, '语言考证': IMG.ieltsPlan, '考研考公': IMG.exam408, '设计技能': IMG.uiPlan };
       state.plans.unshift({ id: planId, title: act.planTitle, category: act.category||'综合学习', color: act.color||'#2563eb', cover: coverMap[act.category]||IMG.codePlan, startDate: act.startDate||TODAY, endDate: act.endDate||addDays(TODAY,(act.days||14)-1), status: 'active', rewardItemId: '' });
-      undo.planIds.push(planId);
-      let cur = 0;
+      undo.planIds.push(planId); let cur = 0;
       (act.milestones || []).forEach((m, mi) => {
         const msId = `ms_ai_${Date.now()}_${mi}`;
         state.milestones.push({ id: msId, planId, title: m.title, startDate: addDays(act.startDate||TODAY, m.offsetStart||0), endDate: addDays(act.startDate||TODAY, m.offsetEnd||7) });
@@ -684,8 +706,7 @@ function commitAiActions(msgId) {
         });
       });
     } else if (act.kind === 'create_task') {
-      hasWrite = true; const tid = `t_ai_${Date.now()}_${idx}`;
-      const subs = (act.subtasks||[]).map(s => typeof s==='string'?{text:s,done:false}:s);
+      hasWrite = true; const tid = `t_ai_${Date.now()}_${idx}`, subs = (act.subtasks||[]).map(s => typeof s==='string'?{text:s,done:false}:s);
       state.tasks.unshift({ id: tid, planId: act.planId||'', milestoneId: act.milestoneId||'', title: act.title, date: act.date??TODAY, slot: act.slot||'allday', startHour: act.startHour??null, durationHours: 1, estMinutes: act.estMinutes||45, actualMinutes: 0, priority: act.priority||'medium', done: false, kanban: act.isEbbinghaus?'review':'todo', isEbbinghaus: !!act.isEbbinghaus, ebbinghausDay: act.isEbbinghaus?0:undefined, subtasks: subs });
       undo.taskIds.push(tid);
       if (act.isEbbinghaus && act.date) {
@@ -697,12 +718,7 @@ function commitAiActions(msgId) {
       }
     } else if (act.kind === 'update_tasks') {
       hasWrite = true; if (!undo.prevTasksSnapshot) undo.prevTasksSnapshot = JSON.parse(JSON.stringify(state.tasks));
-      (act.updates || []).forEach(u => {
-        const t = state.tasks.find(x => x.id === u.taskId); if (!t) return;
-        if (u.date !== undefined) t.date = u.date; if (u.slot !== undefined) t.slot = u.slot; if (u.startHour !== undefined) t.startHour = u.startHour;
-        if (u.done !== undefined) { t.done = u.done; t.kanban = u.done?'mastered':'todo'; }
-        if (u.priority !== undefined) t.priority = u.priority; if (u.isEbbinghaus !== undefined) t.isEbbinghaus = u.isEbbinghaus;
-      });
+      (act.updates || []).forEach(u => { const t = state.tasks.find(x => x.id === u.taskId); if (!t) return; if (u.date !== undefined) t.date = u.date; if (u.slot !== undefined) t.slot = u.slot; if (u.startHour !== undefined) t.startHour = u.startHour; if (u.done !== undefined) { t.done = u.done; t.kanban = u.done?'mastered':'todo'; } if (u.priority !== undefined) t.priority = u.priority; if (u.isEbbinghaus !== undefined) t.isEbbinghaus = u.isEbbinghaus; });
     } else if (act.kind === 'log_focus') {
       hasWrite = true; const sid = `fs_ai_${Date.now()}_${idx}`;
       state.focusSessions.push({ id: sid, taskId: '', planId: act.planId||'', date: TODAY, hour: new Date().getHours(), minutes: act.minutes||30, mode: 'custom', interrupted: false, reason: '', note: act.note||'' });
@@ -745,7 +761,7 @@ async function sendAiPrompt(customText = null, fromDrawer = false, forceDemoMode
   const nowStr = new Date().toTimeString().slice(0, 5);
   state.aiMessages.push({ id: 'u_' + Date.now(), role: 'user', text, timestamp: nowStr });
   const thinkId = 'think_' + Date.now();
-  state.aiMessages.push({ id: thinkId, role: 'ai', thinking: true, timestamp: nowStr, text: forceDemoMode ? `${state.aiProfile.name} 正在本地演示解析...` : `${state.aiProfile.name} 正在调用 **${esc(state.llmConfig.model)}** 思考中...` });
+  state.aiMessages.push({ id: thinkId, role: 'ai', thinking: true, timestamp: nowStr, text: forceDemoMode ? `${state.aiProfile.name} 正在本地演示解析...` : `${state.aiProfile.name} 正在请求 **${esc(state.llmConfig.model)}** 思考中...` });
   if (fromDrawer) renderAiDrawerContent(); else renderCurrentPage();
   scrollAiChatBottom(fromDrawer);
 
@@ -753,8 +769,7 @@ async function sendAiPrompt(customText = null, fromDrawer = false, forceDemoMode
     const result = forceDemoMode
       ? await new Promise(r => setTimeout(() => r({ parsed: localDemoFallbackParser(text), rawJson: '', modelUsed: '本地人设演示' }), 240))
       : await callRealLLM(text);
-    const msgId = 'ai_' + Date.now();
-    const idx = state.aiMessages.findIndex(m => m.id === thinkId);
+    const msgId = 'ai_' + Date.now(), idx = state.aiMessages.findIndex(m => m.id === thinkId);
     const aiMsg = { id: msgId, role: 'ai', text: result.parsed.reply || '已完成分析：', actions: result.parsed.actions || [], rawJson: result.rawJson, modelUsed: result.modelUsed, committed: false, undone: false, timestamp: nowStr };
     if (idx >= 0) state.aiMessages[idx] = aiMsg; else state.aiMessages.push(aiMsg);
     if (state.aiAutoCommit && aiMsg.actions.some(a => a.kind !== 'filter_view')) { commitAiActions(msgId); showToast(`${state.aiProfile.name} 已按你的格式完成分类记录`, '✨'); }
@@ -774,7 +789,7 @@ function openNoKeyGuideModal(pendingText, fromDrawer) {
   openModal(`
     <div class="modal-head"><span>🔑 需要接入您的大模型 API Key</span><button onclick="closeModal()">${icon('x')}</button></div>
     <div class="modal-body">
-      <p style="font-size:13.5px;color:var(--text-secondary);line-height:1.6;margin-bottom:14px;">绑定您自己的 LLM API Key 后，<b>${esc(state.aiProfile.name)}</b> 将严格按照您设定的人设性格与输入输出格式为您服务。</p>
+      <p style="font-size:13.5px;color:var(--text-secondary);line-height:1.6;margin-bottom:14px;">绑定您自己的 API Key（现已支持 <b>Google Gemini 原生接口</b> 及 DeepSeek 等）后，<b>${esc(state.aiProfile.name)}</b> 将严格按您设定的人设与格式为您规划。</p>
       <div style="display:flex;flex-direction:column;gap:9px;">
         <button class="btn btn-primary" onclick="closeModal();openLlmConfigModal();">${icon('key','icon-sm')} 立即接入 API Key（推荐）</button>
         <button class="btn btn-secondary" onclick="closeModal();sendAiPrompt(window.__pendingAiText, window.__pendingAiDrawer, true);">🧪 先用本地人设演示模式体验一条</button>
@@ -784,16 +799,9 @@ function openNoKeyGuideModal(pendingText, fromDrawer) {
 }
 function scrollAiChatBottom(fromDrawer = false) { setTimeout(() => { const b = document.getElementById(fromDrawer?'ai-drawer-messages':'ai-page-messages'); if (b) b.scrollTop = b.scrollHeight; }, 40); }
 
-// ==================== 5. 🎭 助手性格与输入输出格式定制中心 ====================
-let customTab = 'persona'; // persona | io | preview
-let draftProfile = null;
-
-function openAiCustomizeModal(tab = 'persona') {
-  customTab = tab;
-  draftProfile = JSON.parse(JSON.stringify(state.aiProfile));
-  renderAiCustomizeModal();
-}
-
+// ==================== 5. 🎭 助手人设与格式定制中心 ====================
+let customTab = 'persona', draftProfile = null;
+function openAiCustomizeModal(tab = 'persona') { customTab = tab; draftProfile = JSON.parse(JSON.stringify(state.aiProfile)); renderAiCustomizeModal(); }
 function syncDraftFromInputs() {
   if (!draftProfile) return;
   const g = id => document.getElementById(id);
@@ -814,144 +822,47 @@ function syncDraftFromInputs() {
   if (g('cp-cf-eb')) draftProfile.contextFlags.ebbinghaus = g('cp-cf-eb').checked;
   if (g('cp-cf-mood')) draftProfile.contextFlags.mood = g('cp-cf-mood').checked;
 }
-
 function applyPersonaPresetToDraft(presetKey) {
-  syncDraftFromInputs();
-  const pr = PERSONA_PRESETS[presetKey];
-  if (!pr) return;
+  syncDraftFromInputs(); const pr = PERSONA_PRESETS[presetKey]; if (!pr) return;
   draftProfile = { ...draftProfile, ...JSON.parse(JSON.stringify(pr.data)) };
-  renderAiCustomizeModal();
-  showToast(`已载入「${pr.data.name}」人设模板，可继续微调`);
+  renderAiCustomizeModal(); showToast(`已载入「${pr.data.name}」人设模板`);
 }
-
 function renderAiCustomizeModal() {
-  const d = draftProfile;
-  const avatars = ['🎓','🤖','🔥','🌿','🦊','🦉','⚡','📘'];
+  const d = draftProfile, avatars = ['🎓','🤖','🔥','🌿','🦊','🦉','⚡','📘'];
   let bodyHtml = '';
-
   if (customTab === 'persona') {
     bodyHtml = `
-      <div class="form-label" style="margin-bottom:8px;">快速切换性格模板（选择后可在下方任意字段微调）</div>
-      <div class="persona-preset-grid">
-        ${Object.entries(PERSONA_PRESETS).map(([k, v]) => `
-          <button class="persona-preset-btn ${d.presetId===k?'active':''}" onclick="applyPersonaPresetToDraft('${k}')">
-            <div style="font-size:13px;font-weight:700;margin-bottom:2px;">${v.label}</div>
-            <div style="font-size:11px;color:var(--text-muted);">${v.desc}</div>
-          </button>
-        `).join('')}
-      </div>
-      <div class="form-row">
-        <div class="form-group"><label class="form-label">助手昵称</label><input class="input" id="cp-name" value="${esc(d.name)}"></div>
-        <div class="form-group"><label class="form-label">对你的称呼</label><input class="input" id="cp-user" value="${esc(d.userNickname)}" placeholder="同学 / 老板 / 搭档"></div>
-      </div>
-      <div class="form-group">
-        <label class="form-label">选择专属头像</label>
-        <div class="emoji-picker-row">
-          ${avatars.map(em => `<button class="emoji-opt ${d.avatar===em?'active':''}" onclick="syncDraftFromInputs();draftProfile.avatar='${em}';renderAiCustomizeModal();">${em}</button>`).join('')}
-        </div>
-      </div>
+      <div class="form-label" style="margin-bottom:8px;">快速切换性格模板（选择后可在下方任意微调）</div>
+      <div class="persona-preset-grid">${Object.entries(PERSONA_PRESETS).map(([k,v])=>`<button class="persona-preset-btn ${d.presetId===k?'active':''}" onclick="applyPersonaPresetToDraft('${k}')"><div style="font-size:13px;font-weight:700;margin-bottom:2px;">${v.label}</div><div style="font-size:11px;color:var(--text-muted);">${v.desc}</div></button>`).join('')}</div>
+      <div class="form-row"><div class="form-group"><label class="form-label">助手昵称</label><input class="input" id="cp-name" value="${esc(d.name)}"></div><div class="form-group"><label class="form-label">对你的称呼</label><input class="input" id="cp-user" value="${esc(d.userNickname)}"></div></div>
+      <div class="form-group"><label class="form-label">专属头像</label><div class="emoji-picker-row">${avatars.map(em=>`<button class="emoji-opt ${d.avatar===em?'active':''}" onclick="syncDraftFromInputs();draftProfile.avatar='${em}';renderAiCustomizeModal();">${em}</button>`).join('')}</div></div>
       <div class="form-group"><label class="form-label">角色定位头衔</label><input class="input" id="cp-role" value="${esc(d.roleTitle)}"></div>
-      <div class="form-group"><label class="form-label">性格背景与核心设定</label><textarea class="textarea" rows="3" id="cp-bio">${esc(d.personalityBio)}</textarea></div>
-      <div class="form-row">
-        <div class="form-group"><label class="form-label">沟通语气</label><input class="input" id="cp-tone" value="${esc(d.tone)}"></div>
-        <div class="form-group"><label class="form-label">回复篇幅偏好</label><input class="input" id="cp-verb" value="${esc(d.verbosity)}"></div>
-      </div>
+      <div class="form-group"><label class="form-label">性格背景设定</label><textarea class="textarea" rows="3" id="cp-bio">${esc(d.personalityBio)}</textarea></div>
+      <div class="form-row"><div class="form-group"><label class="form-label">沟通语气</label><input class="input" id="cp-tone" value="${esc(d.tone)}"></div><div class="form-group"><label class="form-label">回复篇幅</label><input class="input" id="cp-verb" value="${esc(d.verbosity)}"></div></div>
       <div class="form-group" style="margin-bottom:0;"><label class="form-label">专属结尾口头禅</label><input class="input" id="cp-catch" value="${esc(d.catchphrase)}"></div>
     `;
   } else if (customTab === 'io') {
     bodyHtml = `
-      <div style="padding:10px 12px;background:var(--primary-soft);border-radius:10px;font-size:12px;margin-bottom:13px;line-height:1.5;">
-        📐 在这里定制你与助手之间的 <b>输入速记语法</b> 和 <b>回复输出排版结构</b>（系统底层 JSON 自动分类入库能力始终保留）。
-      </div>
-      <div class="form-group"><label class="form-label">1. 输入格式理解规则（告诉 AI 你习惯怎么输入）</label><textarea class="textarea" rows="3" id="cp-in-guide">${esc(d.inputFormatGuide)}</textarea></div>
-      <div class="form-row">
-        <div class="form-group"><label class="form-label">输入框提示语 (Placeholder)</label><input class="input" id="cp-in-ph" value="${esc(d.inputPlaceholder)}"></div>
-        <div class="form-group"><label class="form-label">「一键插入格式」快捷模板</label><input class="input" id="cp-in-tpl" value="${esc(d.quickInputTemplate)}"></div>
-      </div>
-      <div class="form-group">
-        <label class="form-label">2. 上下文自动附带选项（发送请求时自动携带哪些本地数据）</label>
-        <div style="display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;padding:8px 10px;background:var(--bg-subtle);border-radius:10px;">
-          <label style="display:flex;align-items:center;gap:5px;cursor:pointer;"><input type="checkbox" id="cp-cf-plans" ${d.contextFlags.plans?'checked':''}> 已有学习计划</label>
-          <label style="display:flex;align-items:center;gap:5px;cursor:pointer;"><input type="checkbox" id="cp-cf-tasks" ${d.contextFlags.tasks?'checked':''}> 当前待办任务</label>
-          <label style="display:flex;align-items:center;gap:5px;cursor:pointer;"><input type="checkbox" id="cp-cf-eb" ${d.contextFlags.ebbinghaus?'checked':''}> 艾宾浩斯规则</label>
-          <label style="display:flex;align-items:center;gap:5px;cursor:pointer;"><input type="checkbox" id="cp-cf-mood" ${d.contextFlags.mood?'checked':''}> 今日精力状态</label>
-        </div>
-      </div>
-      <div class="form-group"><label class="form-label">3. 输出格式模板（控制 AI 回复分段与排版格式）</label><textarea class="textarea" rows="4" id="cp-out-tpl">${esc(d.outputFormatTemplate)}</textarea></div>
-      <div class="form-group" style="margin-bottom:0;"><label class="form-label">4. 额外定制拆解规则（如默认时段、子任务数量限制等）</label><textarea class="textarea" rows="3" id="cp-rules">${esc(d.extraRules)}</textarea></div>
+      <div class="form-group"><label class="form-label">1. 输入格式理解规则</label><textarea class="textarea" rows="3" id="cp-in-guide">${esc(d.inputFormatGuide)}</textarea></div>
+      <div class="form-row"><div class="form-group"><label class="form-label">输入框提示语</label><input class="input" id="cp-in-ph" value="${esc(d.inputPlaceholder)}"></div><div class="form-group"><label class="form-label">快捷插入格式模板</label><input class="input" id="cp-in-tpl" value="${esc(d.quickInputTemplate)}"></div></div>
+      <div class="form-group"><label class="form-label">2. 自动附带本地上下文</label><div style="display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;padding:8px 10px;background:var(--bg-subtle);border-radius:10px;"><label style="display:flex;align-items:center;gap:5px;"><input type="checkbox" id="cp-cf-plans" ${d.contextFlags.plans?'checked':''}> 已有计划</label><label style="display:flex;align-items:center;gap:5px;"><input type="checkbox" id="cp-cf-tasks" ${d.contextFlags.tasks?'checked':''}> 当前任务</label><label style="display:flex;align-items:center;gap:5px;"><input type="checkbox" id="cp-cf-eb" ${d.contextFlags.ebbinghaus?'checked':''}> 艾宾浩斯</label><label style="display:flex;align-items:center;gap:5px;"><input type="checkbox" id="cp-cf-mood" ${d.contextFlags.mood?'checked':''}> 今日状态</label></div></div>
+      <div class="form-group"><label class="form-label">3. 输出格式模板（控制回复分段结构）</label><textarea class="textarea" rows="4" id="cp-out-tpl">${esc(d.outputFormatTemplate)}</textarea></div>
+      <div class="form-group" style="margin-bottom:0;"><label class="form-label">4. 额外定制规则</label><textarea class="textarea" rows="3" id="cp-rules">${esc(d.extraRules)}</textarea></div>
     `;
   } else {
-    const promptPreview = buildLlmSystemPrompt(d);
-    bodyHtml = `
-      <p style="font-size:12.5px;color:var(--text-secondary);margin-bottom:8px;">以下为当前人设与格式配置实时生成的 <b>System Prompt</b>（每次提问时自动发送给您的 LLM）：</p>
-      <pre class="prompt-preview-pre">${esc(promptPreview)}</pre>
-      <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;">
-        <button class="btn btn-sm btn-secondary" onclick="exportProfileJson()">📤 导出人设模板 JSON</button>
-        <label class="btn btn-sm btn-secondary" style="cursor:pointer;">📥 导入人设模板<input type="file" accept=".json" style="display:none" onchange="importProfileJson(event)"></label>
-      </div>
-    `;
+    bodyHtml = `<p style="font-size:12.5px;color:var(--text-secondary);margin-bottom:8px;">实时生成的 <b>System Prompt</b> 预览：</p><pre class="prompt-preview-pre">${esc(buildLlmSystemPrompt(d))}</pre><div style="display:flex;gap:8px;margin-top:12px;"><button class="btn btn-sm btn-secondary" onclick="exportProfileJson()">📤 导出人设 JSON</button><label class="btn btn-sm btn-secondary" style="cursor:pointer;">📥 导入人设<input type="file" accept=".json" style="display:none" onchange="importProfileJson(event)"></label></div>`;
   }
-
   openModal(`
-    <div class="modal-head">
-      <div style="display:flex;align-items:center;gap:8px;"><span>${d.avatar}</span><span>助手人设与输入输出格式定制</span></div>
-      <button onclick="closeModal()">${icon('x')}</button>
-    </div>
-    <div style="padding:10px 18px 0;border-bottom:1px solid var(--border);background:var(--bg-subtle);">
-      <div class="segmented" style="margin-bottom:10px;">
-        <button class="${customTab==='persona'?'active':''}" onclick="syncDraftFromInputs();customTab='persona';renderAiCustomizeModal();">🎭 性格与人设</button>
-        <button class="${customTab==='io'?'active':''}" onclick="syncDraftFromInputs();customTab='io';renderAiCustomizeModal();">📐 输入输出格式</button>
-        <button class="${customTab==='preview'?'active':''}" onclick="syncDraftFromInputs();customTab='preview';renderAiCustomizeModal();">👁️ Prompt 预览</button>
-      </div>
-    </div>
+    <div class="modal-head"><div style="display:flex;align-items:center;gap:8px;"><span>${d.avatar}</span><span>助手人设与输入输出格式定制</span></div><button onclick="closeModal()">${icon('x')}</button></div>
+    <div style="padding:10px 18px 0;border-bottom:1px solid var(--border);background:var(--bg-subtle);"><div class="segmented" style="margin-bottom:10px;"><button class="${customTab==='persona'?'active':''}" onclick="syncDraftFromInputs();customTab='persona';renderAiCustomizeModal();">🎭 性格与人设</button><button class="${customTab==='io'?'active':''}" onclick="syncDraftFromInputs();customTab='io';renderAiCustomizeModal();">📐 输入输出格式</button><button class="${customTab==='preview'?'active':''}" onclick="syncDraftFromInputs();customTab='preview';renderAiCustomizeModal();">👁️ Prompt 预览</button></div></div>
     <div class="modal-body">${bodyHtml}</div>
-    <div class="modal-foot">
-      <button class="btn btn-secondary" style="margin-right:auto;" onclick="draftProfile=JSON.parse(JSON.stringify(DEFAULT_AI_PROFILE));renderAiCustomizeModal();showToast('已重置为默认模板');">🔄 恢复默认模板</button>
-      <button class="btn btn-secondary" onclick="closeModal()">取消</button>
-      <button class="btn btn-primary" onclick="saveAiCustomProfile()">💾 保存并立即生效</button>
-    </div>
+    <div class="modal-foot"><button class="btn btn-secondary" style="margin-right:auto;" onclick="draftProfile=JSON.parse(JSON.stringify(DEFAULT_AI_PROFILE));renderAiCustomizeModal();showToast('已重置默认模板');">🔄 恢复默认</button><button class="btn btn-secondary" onclick="closeModal()">取消</button><button class="btn btn-primary" onclick="saveAiCustomProfile()">💾 保存并生效</button></div>
   `);
 }
-
-function saveAiCustomProfile() {
-  syncDraftFromInputs();
-  state.aiProfile = JSON.parse(JSON.stringify(draftProfile));
-  saveState();
-  closeModal();
-  renderCurrentPage();
-  if (document.getElementById('drawer-backdrop').classList.contains('open')) renderAiDrawerContent();
-  showToast(`专属助手「${state.aiProfile.name}」人设与格式已生效！`, state.aiProfile.avatar);
-}
-
-function exportProfileJson() {
-  syncDraftFromInputs();
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob([JSON.stringify(draftProfile, null, 2)], { type: 'application/json' }));
-  a.download = `studyflow-persona-${draftProfile.presetId || 'custom'}.json`;
-  a.click();
-}
-function importProfileJson(e) {
-  const f = e.target.files?.[0]; if (!f) return;
-  const r = new FileReader();
-  r.onload = ev => {
-    try {
-      const p = JSON.parse(ev.target.result);
-      if (p && p.name && p.outputFormatTemplate) {
-        draftProfile = { ...DEFAULT_AI_PROFILE, ...p };
-        renderAiCustomizeModal();
-        showToast('人设模板已导入，记得点击保存');
-      }
-    } catch { showToast('文件格式不正确', '⚠️'); }
-  };
-  r.readAsText(f);
-}
-
-function insertQuickInputFormat(fromDrawer = false) {
-  const el = document.getElementById(fromDrawer ? 'ai-drawer-input' : 'ai-page-input');
-  if (!el) return;
-  el.value = state.aiProfile.quickInputTemplate || '【科目】学习内容 @明天晚上20:00 #45分钟 !高优先';
-  el.focus();
-}
+function saveAiCustomProfile() { syncDraftFromInputs(); state.aiProfile = JSON.parse(JSON.stringify(draftProfile)); saveState(); closeModal(); renderCurrentPage(); if(document.getElementById('drawer-backdrop').classList.contains('open'))renderAiDrawerContent(); showToast(`「${state.aiProfile.name}」配置已生效！`, state.aiProfile.avatar); }
+function exportProfileJson(){ syncDraftFromInputs(); const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([JSON.stringify(draftProfile,null,2)],{type:'application/json'})); a.download=`studyflow-persona-${draftProfile.presetId||'custom'}.json`; a.click(); }
+function importProfileJson(e){ const f=e.target.files?.[0]; if(!f)return; const r=new FileReader(); r.onload=ev=>{try{const p=JSON.parse(ev.target.result); if(p&&p.name){draftProfile={...DEFAULT_AI_PROFILE,...p};renderAiCustomizeModal();showToast('已导入人设');}}catch{showToast('格式错误');}}; r.readAsText(f); }
+function insertQuickInputFormat(fromDrawer=false){ const el=document.getElementById(fromDrawer?'ai-drawer-input':'ai-page-input'); if(!el)return; el.value=state.aiProfile.quickInputTemplate||''; el.focus(); }
 
 // ==================== 6. Global Chrome & Navigation ====================
 function renderGlobalChrome() {
@@ -977,67 +888,38 @@ function renderGlobalChrome() {
       { id: 'p7', icon: 'settings', label: '设置与数据仓' }
     ]}
   ];
-  document.getElementById('sidebar-nav').innerHTML = navItems.map((g, gi) => `
-    <div class="nav-section-label" ${gi?'style="margin-top:8px"':''}>${g.group}</div>
-    ${g.items.map(it => `<button class="nav-item ${it.isAi?'ai-nav':''} ${state.currentPage===it.id?'active':''}" data-page="${it.id}" onclick="navigate('${it.id}')">${icon(it.icon)}<span class="nav-label">${it.label}</span>${it.badgeId?`<span class="nav-badge tnum" id="${it.badgeId}">0</span>`:''}</button>`).join('')}
-  `).join('');
+  document.getElementById('sidebar-nav').innerHTML = navItems.map((g, gi) => `<div class="nav-section-label" ${gi?'style="margin-top:8px"':''}>${g.group}</div>${g.items.map(it=>`<button class="nav-item ${it.isAi?'ai-nav':''} ${state.currentPage===it.id?'active':''}" data-page="${it.id}" onclick="navigate('${it.id}')">${icon(it.icon)}<span class="nav-label">${it.label}</span>${it.badgeId?`<span class="nav-badge tnum" id="${it.badgeId}">0</span>`:''}</button>`).join('')}`).join('');
 
-  const mTabs = [
-    { id:'p1', icon:'home', label:'今日' }, { id:'p2', icon:'map', label:'计划' },
-    { id:'p0', icon:'sparkles', label:'AI助手', isCenter:true },
-    { id:'p3', icon:'calendar', label:'日历' }, { id:'p5', icon:'store', label:'市集' }
-  ];
-  document.getElementById('mobile-bottom-nav').innerHTML = mTabs.map(t => `
-    <button class="mobile-tab ${t.isCenter?'ai-center':''} ${state.currentPage===t.id?'active':''}" data-page="${t.id}" onclick="navigate('${t.id}')">
-      ${t.isCenter ? `<div class="ai-tab-orb">${icon(t.icon,'icon-sm')}</div>` : icon(t.icon)}<span>${t.label}</span>
-    </button>
-  `).join('');
+  const mTabs = [{id:'p1',icon:'home',label:'今日'},{id:'p2',icon:'map',label:'计划'},{id:'p0',icon:'sparkles',label:'AI助手',isCenter:true},{id:'p3',icon:'calendar',label:'日历'},{id:'p5',icon:'store',label:'市集'}];
+  document.getElementById('mobile-bottom-nav').innerHTML = mTabs.map(t => `<button class="mobile-tab ${t.isCenter?'ai-center':''} ${state.currentPage===t.id?'active':''}" data-page="${t.id}" onclick="navigate('${t.id}')">${t.isCenter?`<div class="ai-tab-orb">${icon(t.icon,'icon-sm')}</div>`:icon(t.icon)}<span>${t.label}</span></button>`).join('');
 }
-
-function applyThemeSettings() {
-  document.documentElement.setAttribute('data-theme', state.settings.theme === 'dark' ? 'dark' : 'light');
-  document.documentElement.style.setProperty('--primary', state.settings.accent || '#2563eb');
-  const btn = document.getElementById('theme-toggle-btn'); if (btn) btn.innerHTML = icon(state.settings.theme === 'dark' ? 'sun' : 'moon');
-}
-function toggleDarkMode() { state.settings.theme = state.settings.theme==='dark'?'light':'dark'; applyThemeSettings(); saveState(); showToast('主题已切换'); if(state.currentPage==='p7')renderCurrentPage(); }
-function toggleDeviceSim() { const s = document.body.classList.toggle('mobile-sim'); toggleMobileSidebar(false); updateDeviceSimBtn(); showToast(s?'手机端 390px 预览':'PC 桌面端视图'); }
-function updateDeviceSimBtn() { const s = document.body.classList.contains('mobile-sim'), b = document.getElementById('btn-sim-device'); if(b){b.classList.toggle('active',s);b.innerHTML=icon(s?'monitor':'smartphone');} }
+function applyThemeSettings() { document.documentElement.setAttribute('data-theme', state.settings.theme==='dark'?'dark':'light'); document.documentElement.style.setProperty('--primary', state.settings.accent||'#2563eb'); const b=document.getElementById('theme-toggle-btn'); if(b)b.innerHTML=icon(state.settings.theme==='dark'?'sun':'moon'); }
+function toggleDarkMode() { state.settings.theme=state.settings.theme==='dark'?'light':'dark'; applyThemeSettings(); saveState(); showToast('主题已切换'); if(state.currentPage==='p7')renderCurrentPage(); }
+function toggleDeviceSim() { const s=document.body.classList.toggle('mobile-sim'); toggleMobileSidebar(false); updateDeviceSimBtn(); showToast(s?'手机端 390px 预览':'PC 桌面端视图'); }
+function updateDeviceSimBtn() { const s=document.body.classList.contains('mobile-sim'), b=document.getElementById('btn-sim-device'); if(b){b.classList.toggle('active',s);b.innerHTML=icon(s?'monitor':'smartphone');} }
 function toggleMobileSidebar(open) { document.getElementById('sidebar').classList.toggle('mobile-open', open); document.getElementById('mobile-drawer-overlay').classList.toggle('open', open); }
 
 const PAGE_TITLES = { p0:'AI 规划助手', p1:'今日仪表盘', p2:'学习计划与路线图', p3:'日历与时间块日程', p4:'沉浸专注中心', p5:'模板与资源市集', p6:'数据复盘与报告', p7:'个人设置与数据仓' };
 function navigate(page, extra = {}) {
-  state.currentPage = page;
-  if (extra.planId !== undefined) state.selectedPlanId = extra.planId;
+  state.currentPage = page; if (extra.planId !== undefined) state.selectedPlanId = extra.planId;
   saveState(); toggleMobileSidebar(false);
   document.querySelectorAll('.nav-item, .mobile-tab').forEach(el => el.classList.toggle('active', el.dataset.page === page));
   document.getElementById('header-page-title').textContent = page==='p0' ? state.aiProfile.name : (PAGE_TITLES[page] || 'StudyFlow');
-  const mc = document.getElementById('main-content');
-  mc.classList.toggle('ai-full-mode', page === 'p0'); mc.scrollTop = 0;
+  const mc = document.getElementById('main-content'); mc.classList.toggle('ai-full-mode', page === 'p0'); mc.scrollTop = 0;
   renderCurrentPage(); updateMiniTimerVisibility();
 }
-function updateNavBadges() {
-  const t = document.getElementById('nav-badge-today'), p = document.getElementById('nav-badge-plans');
-  if (t) t.textContent = state.tasks.filter(x => x.date === TODAY && !x.done).length;
-  if (p) p.textContent = state.plans.filter(x => x.status === 'active').length;
-}
-function getPlanProgress(pid) { const l = state.tasks.filter(t => t.planId === pid); if (!l.length) return {pct:0,done:0,total:0}; const d = l.filter(t=>t.done).length; return {pct:Math.round((d/l.length)*100),done:d,total:l.length}; }
-function getMilestoneProgress(mid) { const l = state.tasks.filter(t => t.milestoneId === mid); if (!l.length) return {pct:0,done:0,total:0}; const d = l.filter(t=>t.done).length; return {pct:Math.round((d/l.length)*100),done:d,total:l.length}; }
-function showToast(msg, emoji = '✨') { const w = document.getElementById('toast-wrap'), el = document.createElement('div'); el.className = 'toast-item'; el.innerHTML = `<span>${emoji}</span><span>${esc(msg)}</span>`; w.appendChild(el); setTimeout(()=>{el.style.opacity='0';el.style.transition='0.2s';setTimeout(()=>el.remove(),220);}, 2500); }
+function updateNavBadges() { const t=document.getElementById('nav-badge-today'), p=document.getElementById('nav-badge-plans'); if(t)t.textContent=state.tasks.filter(x=>x.date===TODAY&&!x.done).length; if(p)p.textContent=state.plans.filter(x=>x.status==='active').length; }
+function getPlanProgress(pid) { const l=state.tasks.filter(t=>t.planId===pid); if(!l.length)return{pct:0,done:0,total:0}; const d=l.filter(t=>t.done).length; return{pct:Math.round((d/l.length)*100),done:d,total:l.length}; }
+function getMilestoneProgress(mid) { const l=state.tasks.filter(t=>t.milestoneId===mid); if(!l.length)return{pct:0,done:0,total:0}; const d=l.filter(t=>t.done).length; return{pct:Math.round((d/l.length)*100),done:d,total:l.length}; }
+function showToast(msg, emoji = '✨') { const w=document.getElementById('toast-wrap'), el=document.createElement('div'); el.className='toast-item'; el.innerHTML=`<span>${emoji}</span><span>${esc(msg)}</span>`; w.appendChild(el); setTimeout(()=>{el.style.opacity='0';el.style.transition='0.2s';setTimeout(()=>el.remove(),220);}, 2500); }
 
-// ==================== 7. P0 对话渲染 (带人设头像、分段高亮、格式插入) ====================
-function formatAiReplyHtml(raw) {
-  return esc(raw)
-    .replace(/\*\*(.*?)\*\*/g, '<b>$1</b>')
-    .replace(/【([^】]+)】/g, '<span class="reply-sec-badge">【$1】</span>')
-    .replace(/\n/g, '<br>');
-}
+// ==================== 7. P0 对话与 API 弹窗渲染 ====================
+function formatAiReplyHtml(raw) { return esc(raw).replace(/\*\*(.*?)\*\*/g, '<b>$1</b>').replace(/【([^】]+)】/g, '<span class="reply-sec-badge">【$1】</span>').replace(/\n/g, '<br>'); }
 
 function renderAiMessageBubble(m, isDrawer = false) {
   if (m.role === 'user') return `<div class="msg-row user"><div class="msg-bubble">${esc(m.text)}</div></div>`;
-  const prof = state.aiProfile;
-  const formattedText = formatAiReplyHtml(m.text);
+  const prof = state.aiProfile, formattedText = formatAiReplyHtml(m.text);
   let cardsHtml = '';
-
   if (m.actions && m.actions.length) {
     const hasFilterOnly = m.actions.every(a => a.kind === 'filter_view');
     cardsHtml = `
@@ -1066,15 +948,11 @@ function renderAiMessageBubble(m, isDrawer = false) {
       </div>
     `;
   }
-
   return `
     <div class="msg-row ai">
       <div class="ai-avatar">${esc(prof.avatar || '🎓')}</div>
       <div class="msg-bubble">
-        <div style="font-size:11px;color:var(--text-muted);margin-bottom:4px;display:flex;justify-content:space-between;">
-          <span><b>${esc(prof.name)}</b> · ${esc(prof.roleTitle)}</span>
-          <span>${esc(m.timestamp || '')}</span>
-        </div>
+        <div style="font-size:11px;color:var(--text-muted);margin-bottom:4px;display:flex;justify-content:space-between;"><span><b>${esc(prof.name)}</b> · ${esc(prof.roleTitle)}</span><span>${esc(m.timestamp||'')}</span></div>
         <div>${formattedText}</div>
         ${m.isError ? `<div style="margin-top:10px;display:flex;gap:8px;"><button class="btn btn-sm btn-primary" onclick="openLlmConfigModal()">🔑 检查 API Key</button><button class="btn btn-sm btn-secondary" onclick="sendAiPrompt('${esc(m.retryText||'')}',${isDrawer},false)">🔄 重试</button></div>` : ''}
         ${cardsHtml}
@@ -1091,10 +969,8 @@ const AI_PROMPTS = [
 ];
 
 function renderP0() {
-  const prof = state.aiProfile;
-  const hasKey = !!(state.llmConfig.apiKey && state.llmConfig.apiKey.trim());
-  const todayTasks = state.tasks.filter(t => t.date === TODAY);
-  const ebTasks = state.tasks.filter(t => t.isEbbinghaus && !t.done);
+  const prof = state.aiProfile, hasKey = !!(state.llmConfig.apiKey && state.llmConfig.apiKey.trim());
+  const todayTasks = state.tasks.filter(t => t.date === TODAY), ebTasks = state.tasks.filter(t => t.isEbbinghaus && !t.done);
   return `
     <div class="ai-workspace">
       <div class="card ai-chat-card">
@@ -1102,66 +978,41 @@ function renderP0() {
           <div style="display:flex;align-items:center;gap:10px;">
             <div class="ai-avatar">${esc(prof.avatar || '🎓')}</div>
             <div>
-              <div style="font-size:14px;font-weight:800;">${esc(prof.name)} <span class="tag ${hasKey?'tag-success':'tag-warning'}" style="margin-left:4px;">${hasKey ? `${esc(state.llmConfig.model)} 已接入` : '未配置 API Key'}</span></div>
+              <div style="font-size:14px;font-weight:800;">${esc(prof.name)} <span class="tag ${hasKey?'tag-success':'tag-warning'}" style="margin-left:4px;">${hasKey ? `${esc(state.llmConfig.model)}${isGeminiNativeConfig(state.llmConfig)?' (原生)':''}` : '未配置 API Key'}</span></div>
               <div style="font-size:11px;color:var(--text-muted);">人设：${esc(prof.roleTitle)} · 称呼：${esc(prof.userNickname)}</div>
             </div>
           </div>
           <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">
-            <div class="toggle-switch" onclick="state.aiAutoCommit=!state.aiAutoCommit;saveState();renderCurrentPage();">
-              <div class="toggle-track ${state.aiAutoCommit?'on':''}"><div class="toggle-thumb"></div></div>
-              <span>自动入库</span>
-            </div>
+            <div class="toggle-switch" onclick="state.aiAutoCommit=!state.aiAutoCommit;saveState();renderCurrentPage();"><div class="toggle-track ${state.aiAutoCommit?'on':''}"><div class="toggle-thumb"></div></div><span>自动入库</span></div>
             <button class="btn btn-sm btn-secondary" onclick="openAiCustomizeModal('persona')">🎭 人设与格式</button>
             <button class="btn btn-sm ${hasKey?'btn-secondary':'btn-primary'}" onclick="openLlmConfigModal()">${icon('key','icon-sm')} ${hasKey?'API':'接入 Key'}</button>
             <button class="btn btn-sm btn-ghost" onclick="clearAiChat()">清空</button>
           </div>
         </div>
-
-        ${!hasKey ? `
-          <div class="ai-key-banner">
-            <span>🔑 <b>尚未填写 LLM API Key</b>：填入后即可按你定制的「${esc(prof.name)}」性格与输出格式自动归类记录。</span>
-            <button class="btn btn-sm btn-primary" onclick="openLlmConfigModal()">立即配置 Key →</button>
-          </div>
-        ` : ''}
-
+        ${!hasKey ? `<div class="ai-key-banner"><span>🔑 <b>尚未填写 LLM API Key</b>：现已支持 <b>Google Gemini（原生接口）</b> 与主流兼容模型。</span><button class="btn btn-sm btn-primary" onclick="openLlmConfigModal()">立即配置 Key →</button></div>` : ''}
         <div class="ai-messages" id="ai-page-messages">${state.aiMessages.map(m => renderAiMessageBubble(m, false)).join('')}</div>
         <div class="ai-prompt-chips">
           <button class="prompt-chip fmt-tpl" onclick="insertQuickInputFormat(false)">📝 插入输入格式模板</button>
           ${AI_PROMPTS.map(p => `<button class="prompt-chip" onclick="sendAiPrompt('${esc(p)}', false)">✨ ${esc(p.slice(0, 20))}...</button>`).join('')}
         </div>
-        <div class="ai-composer">
-          <div class="ai-input-box">
-            <textarea id="ai-page-input" rows="2" placeholder="${esc(prof.inputPlaceholder)}" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendAiPrompt(null,false);}"></textarea>
-            <button class="btn btn-primary" style="height:36px;padding:0 15px;" onclick="sendAiPrompt(null,false)">${icon('send','icon-sm')} 发送</button>
-          </div>
-        </div>
+        <div class="ai-composer"><div class="ai-input-box"><textarea id="ai-page-input" rows="2" placeholder="${esc(prof.inputPlaceholder)}" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendAiPrompt(null,false);}"></textarea><button class="btn btn-primary" style="height:36px;padding:0 15px;" onclick="sendAiPrompt(null,false)">${icon('send','icon-sm')} 发送</button></div></div>
       </div>
 
       <div class="card ai-radar-card">
         <div class="ai-chat-head" style="padding:13px 15px;"><div class="section-title" style="font-size:14px;">🎭 专属配置与归档雷达</div></div>
         <div class="ai-radar-body">
           <div style="padding:11px;border-radius:12px;background:var(--primary-soft);border:1px solid var(--primary-border);margin-bottom:12px;font-size:12px;">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">
-              <b>${esc(prof.avatar)} ${esc(prof.name)}</b>
-              <button style="color:var(--primary);font-weight:700;font-size:11px;" onclick="openAiCustomizeModal('io')">调整格式 →</button>
-            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;"><b>${esc(prof.avatar)} ${esc(prof.name)}</b><button style="color:var(--primary);font-weight:700;font-size:11px;" onclick="openAiCustomizeModal('io')">调整格式 →</button></div>
             <div style="color:var(--text-secondary);font-size:11px;line-height:1.5;">语气：${esc(prof.tone)}</div>
           </div>
-
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px;">
             <div class="card card-pad" style="padding:10px;cursor:pointer;" onclick="navigate('p1')"><div style="color:var(--text-muted);font-size:11px;">今日任务</div><b class="tnum" style="font-size:16px;">${todayTasks.length} 项</b></div>
             <div class="card card-pad" style="padding:10px;cursor:pointer;" onclick="navigate('p2')"><div style="color:var(--text-muted);font-size:11px;">活跃计划</div><b class="tnum" style="font-size:16px;">${state.plans.filter(p=>p.status==='active').length} 个</b></div>
             <div class="card card-pad" style="padding:10px;cursor:pointer;" onclick="navigate('p3')"><div style="color:var(--text-muted);font-size:11px;">艾宾浩斯待复习</div><b class="tnum" style="font-size:16px;color:var(--purple);">${ebTasks.length} 项</b></div>
             <div class="card card-pad" style="padding:10px;cursor:pointer;" onclick="navigate('p5')"><div style="color:var(--text-muted);font-size:11px;">愿望单激励</div><b class="tnum" style="font-size:16px;color:var(--warning);">${state.wishlist.length} 个</b></div>
           </div>
-
           <div style="font-size:12px;font-weight:700;margin-bottom:8px;">📋 今日日程实时映射</div>
-          ${todayTasks.slice(0, 6).map(t => `
-            <div style="padding:8px 10px;border:1px solid var(--border);border-radius:9px;margin-bottom:7px;font-size:12px;display:flex;align-items:center;gap:8px;">
-              <button class="checkbox-circle ${t.done?'checked':''}" style="width:16px;height:16px;border-radius:5px;" onclick="toggleTaskDone('${t.id}')">${t.done?icon('check','icon-sm'):''}</button>
-              <div style="flex:1;min-width:0;"><div style="font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;${t.done?'text-decoration:line-through;color:var(--text-muted);':''}">${esc(t.title)}</div><div style="font-size:10px;color:var(--text-muted);">${t.startHour?t.startHour+':00':'全天'} · ${t.estMinutes}m</div></div>
-            </div>
-          `).join('')}
+          ${todayTasks.slice(0, 6).map(t => `<div style="padding:8px 10px;border:1px solid var(--border);border-radius:9px;margin-bottom:7px;font-size:12px;display:flex;align-items:center;gap:8px;"><button class="checkbox-circle ${t.done?'checked':''}" style="width:16px;height:16px;border-radius:5px;" onclick="toggleTaskDone('${t.id}')">${t.done?icon('check','icon-sm'):''}</button><div style="flex:1;min-width:0;"><div style="font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;${t.done?'text-decoration:line-through;color:var(--text-muted);':''}">${esc(t.title)}</div><div style="font-size:10px;color:var(--text-muted);">${t.startHour?t.startHour+':00':'全天'} · ${t.estMinutes}m</div></div></div>`).join('')}
         </div>
       </div>
     </div>
@@ -1181,30 +1032,126 @@ function renderAiDrawerContent() {
     <div class="ai-composer"><div class="ai-input-box"><textarea id="ai-drawer-input" rows="2" placeholder="${esc(prof.inputPlaceholder)}" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendAiPrompt(null,true);}"></textarea><button class="btn btn-primary" style="height:34px;padding:0 13px;" onclick="sendAiPrompt(null,true)">${icon('send','icon-sm')}</button></div></div>
   `);
 }
-function clearAiChat() {
-  const p = state.aiProfile;
-  state.aiMessages = [{ id: 'm_welcome', role: 'ai', timestamp: '现在', actions: [], committed: false, undone: false, text: `你好，${p.userNickname}！我是 **${p.name}**，已准备好按你的格式为你分类规划。${p.catchphrase}` }];
-  saveState(); renderCurrentPage(); showToast('对话已重置');
-}
+function clearAiChat() { const p=state.aiProfile; state.aiMessages=[{id:'m_welcome',role:'ai',timestamp:'现在',actions:[],committed:false,undone:false,text:`你好，${p.userNickname}！我是 **${p.name}**，已准备好按你的格式为你分类规划。${p.catchphrase}`}]; saveState(); renderCurrentPage(); showToast('对话已重置'); }
 
 function openLlmConfigModal() {
   const c = state.llmConfig;
+  const presetKey = c.preset && LLM_PRESETS[c.preset] ? c.preset : 'gemini_native';
+  const isGem = isGeminiNativeConfig({ preset: presetKey, apiType: c.apiType });
   openModal(`
     <div class="modal-head"><span>🔑 接入您的 LLM 大模型 API Key</span><button onclick="closeModal()">${icon('x')}</button></div>
     <div class="modal-body">
       <div style="padding:10px 12px;background:var(--primary-soft);border-radius:10px;font-size:12px;margin-bottom:13px;">🔒 API Key 仅保存在当前浏览器 <code>localStorage</code>，由浏览器直连服务商。</div>
-      <div class="form-group"><label class="form-label">选择模型服务商预设</label><select class="select" id="f-llm-preset" onchange="applyLlmPreset(this.value)">${Object.entries(LLM_PRESETS).map(([k,v])=>`<option value="${k}" ${c.preset===k?'selected':''}>${v.label}</option>`).join('')}</select></div>
-      <div class="form-group"><label class="form-label">API Base URL</label><input class="input" id="f-llm-url" value="${esc(c.baseUrl)}"></div>
-      <div class="form-row"><div class="form-group"><label class="form-label">模型名称</label><input class="input" id="f-llm-model" value="${esc(c.model)}"></div><div class="form-group"><label class="form-label">Temperature</label><input class="input" type="number" step="0.1" min="0" max="1" id="f-llm-temp" value="${c.temperature??0.25}"></div></div>
-      <div class="form-group" style="margin-bottom:6px;"><label class="form-label">API Key *</label><div style="display:flex;gap:6px;"><input class="input" type="password" id="f-llm-key" value="${esc(c.apiKey)}" placeholder="sk-..."><button class="btn btn-secondary btn-sm" style="height:36px;" onclick="const i=document.getElementById('f-llm-key');i.type=i.type==='password'?'text':'password';">显隐</button></div></div>
+      <div class="form-group">
+        <label class="form-label">选择模型服务商预设</label>
+        <select class="select" id="f-llm-preset" onchange="applyLlmPreset(this.value)">
+          ${Object.entries(LLM_PRESETS).map(([k,v])=>`<option value="${k}" ${presetKey===k?'selected':''}>${v.label}</option>`).join('')}
+        </select>
+      </div>
+      <div id="llm-protocol-hint" style="padding:8px 11px;border-radius:8px;background:var(--bg-subtle);font-size:11.5px;color:var(--text-secondary);margin-bottom:12px;">
+        ${renderLlmProtocolHint(presetKey, c.model)}
+      </div>
+      <div class="form-group" id="f-llm-url-wrap" style="${isGem?'display:none':''}">
+        <label class="form-label">API Base URL (OpenAI 兼容)</label>
+        <input class="input" id="f-llm-url" value="${esc(c.baseUrl)}">
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">模型名称 (Model)</label><input class="input" id="f-llm-model" value="${esc(c.model)}" oninput="updateLlmHintFromDom()"></div>
+        <div class="form-group"><label class="form-label">Temperature</label><input class="input" type="number" step="0.1" min="0" max="1" id="f-llm-temp" value="${c.temperature??0.25}"></div>
+      </div>
+      <div class="form-group" style="margin-bottom:6px;">
+        <label class="form-label">API Key *</label>
+        <div style="display:flex;gap:6px;">
+          <input class="input" type="password" id="f-llm-key" value="${esc(c.apiKey)}" placeholder="${isGem?'AIzaSy...':'sk-...'}">
+          <button class="btn btn-secondary btn-sm" style="height:36px;" onclick="const i=document.getElementById('f-llm-key');i.type=i.type==='password'?'text':'password';">显隐</button>
+        </div>
+      </div>
       <div id="llm-test-status" style="font-size:12px;margin-top:8px;"></div>
     </div>
-    <div class="modal-foot"><button class="btn btn-secondary" style="margin-right:auto;" onclick="testLlmConnection()">🔌 测试连通性</button><button class="btn btn-secondary" onclick="closeModal()">取消</button><button class="btn btn-primary" onclick="saveLlmConfig()">保存并使用</button></div>
+    <div class="modal-foot">
+      <button class="btn btn-secondary" style="margin-right:auto;" onclick="testLlmConnection()">🔌 测试连通性</button>
+      <button class="btn btn-secondary" onclick="closeModal()">取消</button>
+      <button class="btn btn-primary" onclick="saveLlmConfig()">保存并使用</button>
+    </div>
   `);
 }
-function applyLlmPreset(key){ const p=LLM_PRESETS[key]; if(!p)return; if(p.baseUrl)document.getElementById('f-llm-url').value=p.baseUrl; if(p.model)document.getElementById('f-llm-model').value=p.model; }
-function saveLlmConfig(){ state.llmConfig={preset:document.getElementById('f-llm-preset').value,baseUrl:document.getElementById('f-llm-url').value.trim(),model:document.getElementById('f-llm-model').value.trim(),temperature:Number(document.getElementById('f-llm-temp').value)||0.25,apiKey:document.getElementById('f-llm-key').value.trim()}; saveState(); closeModal(); renderCurrentPage(); showToast('API 配置已保存'); }
-async function testLlmConnection(){ const st=document.getElementById('llm-test-status'), u=document.getElementById('f-llm-url').value.trim(), m=document.getElementById('f-llm-model').value.trim(), k=document.getElementById('f-llm-key').value.trim(); if(!k||!u){st.innerHTML='<span style="color:var(--danger)">请填写 URL 和 Key</span>';return;} st.innerHTML='⏳ 测试中...'; const t0=performance.now(); try{ const r=await fetch(`${u.replace(/\/$/,'')}/chat/completions`,{method:'POST',headers:{'Content-Type':'application/json','Authorization':`Bearer ${k}`},body:JSON.stringify({model:m,messages:[{role:'user',content:'hi'}],max_tokens:8})}); if(!r.ok)throw new Error(`HTTP ${r.status}`); st.innerHTML=`<span style="color:var(--success);font-weight:700;">✅ 连接成功 (${Math.round(performance.now()-t0)} ms)</span>`; }catch(e){ st.innerHTML=`<span style="color:var(--danger);">❌ ${esc(e.message)}</span>`; } }
+
+function renderLlmProtocolHint(presetKey, modelVal) {
+  const m = esc(modelVal || 'gemini-2.5-flash');
+  if (presetKey === 'gemini_native') {
+    return `✨ <b>原生 Gemini 协议</b>：将直接 POST <code>https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent?key=...</code>（无 Bearer 头，适配 Google AI Studio 免费 Key）`;
+  }
+  return `🔗 <b>OpenAI 兼容协议</b>：将携带 <code>Authorization: Bearer</code> 请求 <code>/chat/completions</code>`;
+}
+
+function updateLlmHintFromDom() {
+  const k = document.getElementById('f-llm-preset')?.value;
+  const m = document.getElementById('f-llm-model')?.value;
+  const h = document.getElementById('llm-protocol-hint');
+  if (h && k) h.innerHTML = renderLlmProtocolHint(k, m);
+}
+
+function applyLlmPreset(key) {
+  const p = LLM_PRESETS[key]; if (!p) return;
+  const urlWrap = document.getElementById('f-llm-url-wrap');
+  const urlInp = document.getElementById('f-llm-url');
+  const modInp = document.getElementById('f-llm-model');
+  const keyInp = document.getElementById('f-llm-key');
+  const isGem = key === 'gemini_native';
+  if (urlWrap) urlWrap.style.display = isGem ? 'none' : '';
+  if (urlInp && p.baseUrl) urlInp.value = p.baseUrl;
+  if (modInp && p.model) modInp.value = p.model;
+  if (keyInp) keyInp.placeholder = isGem ? 'AIzaSy...' : 'sk-...';
+  updateLlmHintFromDom();
+}
+
+function saveLlmConfig() {
+  const preset = document.getElementById('f-llm-preset').value;
+  const apiType = preset === 'gemini_native' ? 'gemini_native' : 'openai';
+  state.llmConfig = {
+    preset, apiType,
+    baseUrl: document.getElementById('f-llm-url').value.trim() || LLM_PRESETS[preset]?.baseUrl || '',
+    model: document.getElementById('f-llm-model').value.trim() || 'gemini-2.5-flash',
+    temperature: Number(document.getElementById('f-llm-temp').value) || 0.25,
+    apiKey: document.getElementById('f-llm-key').value.trim()
+  };
+  saveState(); closeModal(); renderCurrentPage();
+  if (document.getElementById('drawer-backdrop').classList.contains('open')) renderAiDrawerContent();
+  showToast(`已切换至 ${state.llmConfig.model}`);
+}
+
+async function testLlmConnection() {
+  const st = document.getElementById('llm-test-status');
+  const preset = document.getElementById('f-llm-preset').value;
+  const baseUrl = document.getElementById('f-llm-url').value.trim();
+  const model = document.getElementById('f-llm-model').value.trim() || 'gemini-2.5-flash';
+  const apiKey = document.getElementById('f-llm-key').value.trim();
+  const isGem = preset === 'gemini_native';
+  if (!apiKey || (!isGem && !baseUrl)) { st.innerHTML = '<span style="color:var(--danger)">请填写完整配置与 API Key</span>'; return; }
+  st.innerHTML = '⏳ 正在测试请求...';
+  const t0 = performance.now();
+  try {
+    let r;
+    if (isGem) {
+      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+      r = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: 'hi' }] }], generationConfig: { maxOutputTokens: 8 } })
+      });
+    } else {
+      r = await fetch(`${baseUrl.replace(/\/$/, '')}/chat/completions`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${apiKey}` },
+        body: JSON.stringify({ model, messages: [{ role: 'user', content: 'hi' }], max_tokens: 8 })
+      });
+    }
+    if (!r.ok) { const txt = await r.text().catch(()=>''); throw new Error(`HTTP ${r.status} ${txt.slice(0,120)}`); }
+    st.innerHTML = `<span style="color:var(--success);font-weight:700;">✅ ${isGem?'Gemini 原生接口':'API'} 连接成功！耗时 ${Math.round(performance.now()-t0)} ms</span>`;
+  } catch (e) {
+    st.innerHTML = `<span style="color:var(--danger);">❌ ${esc(e.message)}</span>`;
+  }
+}
 
 // ==================== 8. Ambience & Focus Timer (P4) ====================
 class AmbienceEngine {
@@ -1414,10 +1361,7 @@ function renderP7() {
         <div class="form-group"><label class="form-label">深浅主题</label><div style="display:flex;gap:8px;"><button class="btn btn-sm ${state.settings.theme==='light'?'btn-primary':'btn-secondary'}" onclick="state.settings.theme='light';applyThemeSettings();saveState();renderCurrentPage();">☀️ 浅色</button><button class="btn btn-sm ${state.settings.theme==='dark'?'btn-primary':'btn-secondary'}" onclick="state.settings.theme='dark';applyThemeSettings();saveState();renderCurrentPage();">🌙 深色</button></div></div>
         <div class="form-group"><label class="form-label">主题色</label><div style="display:flex;gap:8px;flex-wrap:wrap;">${[['学院蓝','#2563eb'],['森林绿','#059669'],['暮光紫','#7c3aed'],['活力橙','#ea580c']].map(([n,c])=>`<button onclick="state.settings.accent='${c}';applyThemeSettings();saveState();renderCurrentPage();" style="padding:5px 10px;border-radius:8px;border:2px solid ${state.settings.accent===c?c:'var(--border)'};font-size:12px;">● ${n}</button>`).join('')}</div></div>
         <div class="form-group"><label class="form-label">艾宾浩斯间隔天数</label><input class="input" value="${state.settings.ebbinghausIntervals.join(',')}" onchange="state.settings.ebbinghausIntervals=this.value.split(',').map(Number).filter(n=>n>0);saveState();showToast('已更新');"></div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button class="btn btn-secondary" style="flex:1;" onclick="openAiCustomizeModal('persona')">🎭 助手人设与格式</button>
-          <button class="btn btn-primary" style="flex:1;" onclick="openLlmConfigModal()">🔑 API Key</button>
-        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;"><button class="btn btn-secondary" style="flex:1;" onclick="openAiCustomizeModal('persona')">🎭 助手人设与格式</button><button class="btn btn-primary" style="flex:1;" onclick="openLlmConfigModal()">🔑 API Key</button></div>
       </div>
       <div class="card card-pad">
         <div class="section-title" style="margin-bottom:14px;">🔐 纯前端数据保险箱 (${kb} KB)</div>
